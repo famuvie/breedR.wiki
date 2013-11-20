@@ -10,4 +10,4 @@ So far, there are two proposals: `breedR` and `FGRstateR`.
 - It widens the potential user-base not only to Forest Researchers but for crop or animal breeders as well
 
 #### `FGRstateR`
-- Forest Genetic Resources assessment is more general than breeding
+- More general than breeding

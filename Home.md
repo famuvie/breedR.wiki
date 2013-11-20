@@ -1,3 +1,6 @@
+# Trees4Future Statistical Package (WP6)
+## Choosing the definitive name
+
 We are currently looking for a definitive name for our statistical package.
 In this Wiki page we collect proposals and opinions.
 So far, there are two proposals: `breedR` and `FGRstateR`.

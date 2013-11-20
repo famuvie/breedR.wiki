@@ -1,0 +1,10 @@
+We are currently looking for a definitive name for our statistical package.
+In this Wiki page we collect proposals and opinions.
+So far, there are two proposals: `breedR` and `FGRstateR`.
+
+#### `breedR`
+- It is short, sounds like an existing word and is easy to remember
+- It widens the potential user-base not only to Forest Researchers but for crop or animal breeders as well
+
+#### `FGRstateR`
+- Forest Genetic Resources assessment is more general than breeding

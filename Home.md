@@ -11,3 +11,6 @@ So far, there are two proposals: `breedR` and `FGRstateR`.
 
 #### `FGRstateR`
 - More general than breeding
+
+#### `fgr`
+- Short and easy to remember. Well known acronym for target users.

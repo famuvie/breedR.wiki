@@ -8,6 +8,7 @@ So far, there are two proposals: `breedR` and `FGRstateR`.
 #### `breedR`
 - It is short, sounds like an existing word and is easy to remember
 - It widens the potential user-base not only to Forest Researchers but for crop or animal breeders as well
+- It may sound at first sight too biased towards "breeding", but after all most of what we have are tools that are useful to breeding...
 
 #### `FGRstateR`
 - More general than breeding

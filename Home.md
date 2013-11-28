@@ -3,7 +3,7 @@
 
 We are currently looking for a definitive name for our statistical package.
 In this Wiki page we collect proposals and opinions.
-So far, there are three proposals: `breedR`, `FGRstateR` and `fgr`.
+So far, there are the following proposals:
 
 #### `breedR`
 - It is short, sounds like an existing word and is easy to remember
@@ -16,3 +16,14 @@ So far, there are three proposals: `breedR`, `FGRstateR` and `fgr`.
 
 #### `fgr`
 - Short and easy to remember. Well known acronym for target users.
+
+#### `QuantGen`
+- For Quantitative Genetics
+- That's broad!
+
+#### `TreeBreedR`
+- Very descriptive
+- Focused on the main target
+
+#### `GenART`
+- For Genetic Analysis in R for Trees

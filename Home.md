@@ -3,7 +3,7 @@
 
 We are currently looking for a definitive name for our statistical package.
 In this Wiki page we collect proposals and opinions.
-So far, there are two proposals: `breedR` and `FGRstateR`.
+So far, there are three proposals: `breedR`, `FGRstateR` and `fgr`.
 
 #### `breedR`
 - It is short, sounds like an existing word and is easy to remember

@@ -27,3 +27,6 @@ So far, there are the following proposals:
 
 #### `GenART`
 - For Genetic Analysis in R for Trees
+
+#### `R4Trees`
+- Easy to remember

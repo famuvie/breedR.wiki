@@ -30,3 +30,6 @@ So far, there are the following proposals:
 
 #### `R4Trees`
 - Easy to remember
+
+#### `tRees4futuRe` / `Trees4futuR`
+- Project name

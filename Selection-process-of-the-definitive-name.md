@@ -1,9 +1,8 @@
-# Trees4Future Statistical Package (WP6)
-## Choosing the definitive name
+## Trees4Future Statistical Package (WP6)
 
-We are currently looking for a definitive name for our statistical package.
-In this Wiki page we collect proposals and opinions.
-So far, there are the following proposals:
+We conducted a process for selecting the definitive name for our statistical package.
+In this Wiki page we collected proposals and opinions.
+The options were polled in a [doodle](http://doodle.com/zithstmnygcbbedq), pointing to `breedR` as the clear winner.
 
 #### `breedR`
 - It is short, sounds like an existing word and is easy to remember

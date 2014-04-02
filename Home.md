@@ -11,3 +11,6 @@ We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#A
 We will build up a collection of datasets that are representative of most common scenarios in breeding and forest genetics. We will conduct beta testing using these datasets.
 
 The scenarios, datasets and beta-testers will be organized through the [Testing scenarios](wiki/Testing-scenarios) page
+
+## Available model components and inference methods
+check this [page](wiki/Available-components-and-inference-methods)

@@ -10,11 +10,14 @@ We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#A
 
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses
 
+
+### Features
+* Check the latest additions in the [NEWS](blob/master/NEWS) file
+* Check this [page](wiki/Available-components-and-inference-methods)
+
+
 ### Testing-scenarios
 
 We will build up a collection of datasets that are representative of most common scenarios in breeding and forest genetics. We will conduct beta testing using these datasets.
 
 The scenarios, datasets and beta-testers will be organized through the [Testing scenarios](wiki/Testing-scenarios) page
-
-### Available model components and inference methods
-check this [page](wiki/Available-components-and-inference-methods)

@@ -12,8 +12,8 @@ The [Getting started](wiki/Getting-started) page provides simple guide to start 
 
 
 ### Features
-* Check the latest additions in the [NEWS](blob/master/NEWS) file
-* Check this [page](wiki/Available-components-and-inference-methods)
+* Check the latest additions in the [NEWS](https://github.com/famuvie/breedR/blob/master/NEWS) file
+* Check the [available components and inference methods](wiki/Available-components-and-inference-methods)
 
 
 ### Testing-scenarios

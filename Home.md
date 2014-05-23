@@ -11,7 +11,18 @@ We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#A
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses
 
 
-### Features
+### Current Features
+- Single quantitative traits
+- Handle pedigrees (check, recode, sort)
+- Linear Mixed Models
+- Additive genetic effects
+- Spatial autocorrelation models
+- Isotropic and anisotropic variograms of residuals
+- Prediction of missing or hypothetical observations
+- Real and simulated datasets and case-studies
+- Reads [metagene](http://www.igv.fi.cnr.it/noveltree/) simulated datasets
+
+More details:
 * Check the latest additions in the [NEWS](https://github.com/famuvie/breedR/blob/master/NEWS) file
 * Check the [available components and inference methods](wiki/Available-components-and-inference-methods)
 

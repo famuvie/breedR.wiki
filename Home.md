@@ -6,6 +6,8 @@ Check this [presentation](http://www.slideshare.net/FacundoMuoz/slides-29251905)
 
 We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#Alpha) stage of development (i.e. including new features), although we will have soon basic features available for [beta-testing](https://en.wikipedia.org/wiki/Development_stage#Beta).
 
+Questions? see the [FAQ](wiki/FAQ)
+
 ### Getting started
 
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses

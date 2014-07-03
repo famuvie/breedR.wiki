@@ -4,7 +4,7 @@ This development is under the framework of the [Trees4Future](http://www.trees4f
 
 Check this [presentation](http://www.slideshare.net/FacundoMuoz/slides-29251905) for a brief description of the package goals and modules.
 
-We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#Alpha) stage of development (i.e. including new features), although we will have soon basic features available for [beta-testing](https://en.wikipedia.org/wiki/Development_stage#Beta).
+We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#Alpha) stage of development (i.e. including new features), although we also have several features already available for [beta-testing](https://en.wikipedia.org/wiki/Development_stage#Beta).
 
 Questions? see the [FAQ](wiki/FAQ)
 
@@ -19,6 +19,9 @@ The [Getting started](wiki/Getting-started) page provides simple guide to start 
 - Linear Mixed Models
 - Additive genetic effects
 - Spatial autocorrelation models
+- Additive genetic competition model
+- Permanent environmental competition model
+- Simulation infrastructure
 - Isotropic and anisotropic variograms of residuals
 - Prediction of missing or hypothetical observations
 - Real and simulated datasets and case-studies

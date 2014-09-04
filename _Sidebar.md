@@ -1,3 +1,3 @@
 BreedR functionality map
 
-[<img src="http://previews.figshare.com/1660760/preview_1660760.png" width="180px"/>](http://previews.figshare.com/1660760/preview_1660760.png)
+[<img src="wiki/img/breedR_functionality.png" width="180px"/>](img/breedR_functionality.png)

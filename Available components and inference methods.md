@@ -5,6 +5,7 @@
 
 **Tensor product of B-splines**
 `model = 'splines'`
+(Cappa and Cantet, 2007)
 
 
 ### Inference methods
@@ -26,3 +27,6 @@
 ### Tips
 
 * AI-REML don't mix well with the B-splines spatial model. Use EM-REML instead
+
+### References
+**E Cappa and R Cantet (2007)** Bayesian estimation of a surface to account for a spatial trend using penalized splines in an individual-tree mixed model. _Canadian Journal of Forest Research_, **37**(12): 2677-2688 [link](http://www.nrcresearchpress.com/doi/abs/10.1139/X07-116)

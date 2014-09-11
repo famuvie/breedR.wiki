@@ -4,7 +4,7 @@
 `model = 'AR'`
 
 **Tensor product of B-splines**
-`model = 'Cappa07`
+`model = 'splines'`
 
 
 ### Inference methods

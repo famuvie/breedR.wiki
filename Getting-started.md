@@ -1,3 +1,3 @@
 help wanted to write this page!
 
-In the meantime, check our `breedR` overview [slides](wiki/Overview-slides.html)
+In the meantime, check the **breedR** [overview](https://github.com/famuvie/breedR/wiki/Overview.html)

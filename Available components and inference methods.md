@@ -22,6 +22,7 @@
 * Returns the Standard Errors of the variance estimates
 * Returns the covariance matrix,
 * Allows the computation of the standard error of the heritability estimate, via delta method (not implemented yet, but manually feasible).
+* Makes an approximation of normality of Fisher Information matrix. For small data sets or in the limits of the boundary space, this approximation fails. Then EM is a safer procedure.
 
 
 ### Tips

@@ -48,11 +48,11 @@ Intro
 
 ### License
 
-<div align="right">
+
 
 ![GPL-3](img/gpl-v3-logo.png)
 
-</div>
+
 
 -   **breedR** is FOSS. Licensed
     [GPL-3](http://www.gnu.org/licenses/gpl-3.0.html)
@@ -284,7 +284,7 @@ logLik(res)
 
 -   This is a matter of codification:
 
-<div class="columns-2">
+
 
 Nested factors
 
@@ -304,7 +304,7 @@ Crossed factors
       B 1
       B 2
 
-</div>
+
 
 -   Otherwise, in both cases we specify the same thing
 
@@ -368,7 +368,7 @@ res.f <- remlf90(fixed = phe_X ~ 1,
     variance
 -   However, the model is a bit better with it (AIC, logLik)
 
-<div class="columns-2">
+
 
 ``` {.r}
 summary(res)
@@ -407,7 +407,7 @@ summary(res.h)
     ##            value   s.e.
     ## Intercept 14.973 0.4702
 
-</div>
+
 
 ### Hierarchical and Factorial models \#3 | Factorial model
 
@@ -417,7 +417,7 @@ summary(res.h)
     have been even considered in the first place)
 -   compare with the model without interaction
 
-<div class="columns-2">
+
 
     ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
     ##    Data: globulus.f 
@@ -446,7 +446,7 @@ paste('AIC:', round(extractAIC(res.f0)),
 
     ## [1] "AIC: 5750 logLik: -2872"
 
-</div>
+
 
 Additive Genetic Effect
 =======================
@@ -621,13 +621,13 @@ variogram(res.animal)
 The **empirical** isotropic variogram is built by aggregating **all the
 pairs** of points separated by $h$, **no matter the direction**.
 
-<div class="columns-2">
+
 
 ![](./Overview_files/figure-markdown/variogram-isotropic-1.png)
 
 ![](./Overview_files/figure-markdown/variogram-circle-1.png)
 
-</div>
+
 
 ### Interpreting the variograms
 
@@ -638,13 +638,13 @@ pairs** of points separated by $h$, **no matter the direction**.
 The **empirical** row/col variogram is built by aggregating **all the
 pairs** of points separated by exactly $x$ rows and $y$ columns.
 
-<div class="columns-2">
+
 
 ![](./Overview_files/figure-markdown/variogram-heat-1.png)
 
 ![](./Overview_files/figure-markdown/variogram-rect-1.png)
 
-</div>
+
 
 ### Interpreting the variograms
 
@@ -656,13 +656,13 @@ The **empirical** anisotropic variogram is built by aggregating **all
 the pairs** of points **in the same direction** separated by
 $|\mathbf{x}|$.
 
-<div class="columns-2">
+
 
 ![](./Overview_files/figure-markdown/variogram-anisotropic-1.png)
 
 ![](./Overview_files/figure-markdown/variogram-direction-1.png)
 
-</div>
+
 
 ### Accounting for spatial autocorrelation
 
@@ -817,11 +817,11 @@ compare.plots(list(Blocks  = plot(res.blk, type = 'fullspatial'),
 -   Otherwise, is determined by the function given in
     `breedR.getOption('splines.nok')`
 
-<div class="centered">
+
 
 ![](./Overview_files/figure-markdown/determine-nknots-1.png)
 
-</div>
+
 
 ### Spatial parameters | Autoregressive parameters of a `AR` model
 
@@ -872,7 +872,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
                       data = globulus, method = 'em')
 ```
 
-<div class="columns-2">
+
 
     ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.78 
     ##    Data: globulus 
@@ -910,7 +910,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
     ##            value   s.e.
     ## Intercept 14.611 0.6947
 
-</div>
+
 
 ### Spatial \#2 | Visualize log-likelihoods
 
@@ -1024,7 +1024,7 @@ similar syntax.
 
 -   See `?simulation` for details on the syntax
 
-<div class="columns-2">
+
 
 ``` {.r}
 # Simulation parameters
@@ -1070,7 +1070,7 @@ dat <- subset(simdat,
                 & is.na(simdat$dam)))
 ```
 
-</div>
+
 
 ### Fitting a competition model
 
@@ -1120,11 +1120,11 @@ system.time(
     -   Do you think the residuals are independent?
     -   How would you improve the analysis?
 
-<div class="smaller">
 
-My solution, at [the end](#72)
 
-</div>
+
+
+
 
 ### Competition \#1 | True vs. predicted components
 
@@ -1187,7 +1187,7 @@ Prediction
 -   Afterwards, compare the predicted values for the **unmeasured**
     individuals with their true simulated values
 
-<div class="columns-2">
+
 
 ``` {.r}
 rm.idx <- 8
@@ -1203,7 +1203,7 @@ dat.loo[rm.idx, 'phenotype'] <- NA
   competition BV      0.46       0.36
   exp. phenotype      6.80       9.88
 
-</div>
+
 
 ### Exercise | Cross validation
 
@@ -1217,11 +1217,11 @@ dat.loo[rm.idx, 'phenotype'] <- NA
 3.  Compute the Root Mean Square Error (RMSE) of Prediction with respect
     to the true values
 
-<div class="smaller">
 
-My solution, at [the end](#74)
 
-</div>
+
+
+
 
 ### Cross-validation \#1 | Include prediction with full data
 

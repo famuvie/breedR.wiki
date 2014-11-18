@@ -50,7 +50,7 @@ Intro
 
 <div align="right">
 
-![GPL-3](figure/gpl-v3-logo.png)
+![GPL-3](img/gpl-v3-logo.png)
 
 </div>
 
@@ -79,7 +79,7 @@ Intro
 Functionality
 =============
 
-[<img src="figure/breedR_functionality_crop.png"/>](https://raw.githubusercontent.com/wiki/famuvie/breedR/img/breedR_functionality.png "Functionality")
+[<img src="img/breedR_functionality_crop.png"/>](https://raw.githubusercontent.com/wiki/famuvie/breedR/img/breedR_functionality.png "Functionality")
 
 Inference
 =========
@@ -451,7 +451,7 @@ paste('AIC:', round(extractAIC(res.f0)),
 Additive Genetic Effect
 =======================
 
-![pedigree](figure/pedigree-background.png "Pedigree")
+![pedigree](img/pedigree-background.png)
 
 ### What is an additive genetic effect
 
@@ -564,7 +564,7 @@ qplot(fitted(res.animal), phe_X,
 Spatial autocorrelation
 =======================
 
-![spatial](figure/spatial-background.png)
+![spatial](img/spatial-background.png)
 
 ### What is spatial autocorrelation
 
@@ -991,7 +991,7 @@ Competition
 
 ### Theoretical model
 
-![Competition model](figure/competition_model.png "Competition model")
+![Competition model](img/competition_model.png)
 
 > -   Each individual have **two** (unknown) Breeding Values (BV)
 

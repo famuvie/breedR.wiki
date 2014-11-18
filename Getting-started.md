@@ -1,8 +1,8 @@
 Start having a **breedR**'s [overview](Overview) wich covers the following topics
 
 -   [Introduction](Overview#intro)
--   [Functionality](Overview#Functionality)
--   [Inference](Overview#Inference)
+-   [Functionality](Overview#functionality)
+-   [Inference](Overview#inference)
 -   [Linear Mixed Models with unstructured random effects](Overview#linear-mixed-models-with-unstructured-random-effects)
 -   [Additive Genetic Effect](Overview#additive-genetic-effect)
 -   [Spatial autocorrelation](Overview#spatial-autocorrelation)

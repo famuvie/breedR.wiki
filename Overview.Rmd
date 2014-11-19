@@ -1,4 +1,5 @@
 ---
+title: breedR overview
 ---
 
 ```{r setup-knitr, include=FALSE, purl=FALSE}
@@ -21,7 +22,7 @@ library(ggplot2)
 
 # Intro
 
-### What is **breedR**
+## What is **breedR**
 
 - R-package implementing **statistical models** specifically suited for forest genetic resources analysts.
 - Ultimately [Mixed Models](https://en.wikipedia.org/wiki/Mixed_model), but not necessarily easy to implement and use
@@ -33,7 +34,7 @@ library(ggplot2)
     4. Plot data and results, and perform **model diagnostics**
 
 
-### Installation
+## Installation
 
 - Project web page [http://famuvie.github.io/breedR/](http://famuvie.github.io/breedR/)
     - download `.zip` or `.tar.gz` source files
@@ -48,7 +49,7 @@ library(ggplot2)
 
 
 
-### Where to find help
+## Where to find help
 
 - Package's help: `help(package = breedR)`
     - Help pages
@@ -66,7 +67,7 @@ library(ggplot2)
     - Feature requests
     
 
-### License
+## License
 
 
 ![GPL-3](img/gpl-v3-logo.png)
@@ -86,7 +87,7 @@ library(ggplot2)
 
 
 
-### Roadmap | Future developments
+## Roadmap | Future developments
 
 - Bayesian inference
 
@@ -107,7 +108,7 @@ library(ggplot2)
 
 # Inference
 
-### Frequentist
+## Frequentist
 
 - Currently, only **frequentist inference** is supported via REML estimation of variance components.
 
@@ -116,7 +117,7 @@ library(ggplot2)
 - Type `?remlf90` for details on the syntax
 
 
-### Bayesian
+## Bayesian
 
 - It's on the roadmap for the next year
 
@@ -130,7 +131,7 @@ library(ggplot2)
 
 # Linear Mixed Models with unstructured random effects
 
-### Example dataset
+## Example dataset
 
 ```{r dataset, results = 'asis', echo = FALSE}
 knitr::kable(head(globulus))
@@ -142,7 +143,7 @@ str(globulus, give.attr = FALSE)
 ```
 
 
-### A simple Provenance Test
+## A simple Provenance Test
 
 Specify the _genetic group_ `gg` as an **unstructured random effect** using the standard `formula`s in `R`
 
@@ -162,16 +163,14 @@ res <- remlf90(fixed  = phe_X ~ 1,
 
 
 
-### Initial variances specification
+## Initial variances specification
 
 To avoid the warning, initial values for *all* the variance components must be made explicit using the argument `var.ini`:
 
 ```{r mixed-model-varini, eval = FALSE}
 res <- remlf90(fixed = phe_X ~ 1,
                random = ~ gg,
-               ### <b>
                var.ini = list(gg = 2, resid = 10),
-               ### </b>
                data = globulus)
 ```
 
@@ -180,7 +179,7 @@ Specially when some estimate can be [artifact](http://nce.ads.uga.edu/wiki/doku.
 This is also useful for checking sensitivity to initial values.
 
 
-### Exploring the results
+## Exploring the results
 
 ```{r summary, warning = FALSE}
 summary(res)
@@ -192,7 +191,7 @@ summary(res)
 - Learn about the [difference](https://github.com/famuvie/breedR/wiki/Available-components-and-inference-methods).
 
 
-### Further _extractor_ functions
+## Further _extractor_ functions
 
 
 ```{r extraction-1}
@@ -202,13 +201,11 @@ ranef(res)
 
 
 
-### Further _extractor_ functions
+## Further _extractor_ functions
 
 ```{r extraction-2, warning = FALSE, fig.width = 3, fig.height = 3}
 qplot(
-      ### <b>
       fitted(res),
-      ### </b>
       globulus$phe_X) +
   geom_abline(int = 0,
               sl = 1,
@@ -220,7 +217,7 @@ logLik(res)
 ```
 
 
-### Hierarchical and Factorial models
+## Hierarchical and Factorial models
 
 - In globulus, the **family** (`mum`) is _nested_ within the **provenance** (`gg`)
 
@@ -255,7 +252,7 @@ random = ~ gg + factor(mum)  # note that mum is numeric
 - Furthermore, this approach can handle unbalanced and mixed designs
 
 
-### Interactions 
+## Interactions 
 
 - Standard `R` notation:
 ```{r interaction-standard}
@@ -274,7 +271,7 @@ random = ~ gg + bl + interaction
 ```
 
 
-### Exercise | Hierarchical and Factorial models
+## Exercise | Hierarchical and Factorial models
 
 1. Use `remlf90()` and the globulus dataset to fit
     - a hierarchical model using `mum` **within** `gg`
@@ -286,7 +283,7 @@ random = ~ gg + bl + interaction
     
 
 
-### Hierarchical and Factorial models  #1 | Fitting models
+## Hierarchical and Factorial models  #1 | Fitting models
 
 ```{r hierarchical-exercise, purl=FALSE, warning=FALSE}
 res.h <- remlf90(fixed = phe_X ~ 1,
@@ -306,7 +303,7 @@ res.f <- remlf90(fixed = phe_X ~ 1,
 
 ```
 
-### Hierarchical and Factorial models  #2 | Hierarchical model
+## Hierarchical and Factorial models  #2 | Hierarchical model
 
 - The family effect is not very **important**, in terms of explained variance
 - However, the model is a bit better with it (AIC, logLik)
@@ -319,7 +316,7 @@ summary(res.h)
 
 
 
-### Hierarchical and Factorial models  #3 | Factorial model
+## Hierarchical and Factorial models  #3 | Factorial model
 
 
 - Looks like the interaction between **block** and **provenance** is negligible
@@ -352,7 +349,7 @@ paste('AIC:', round(extractAIC(res.f0)),
 ![pedigree](img/pedigree-background.png)
 
 
-### What is an additive genetic effect
+## What is an additive genetic effect
 
 >- Random effect at **individual level**
 
@@ -371,7 +368,7 @@ paste('AIC:', round(extractAIC(res.f0)),
 
 
 
-### Specifying a _pedigree_
+## Specifying a _pedigree_
 
 - A 3-column`data.frame` or `matrix` with the codes for each individual and its parents
 
@@ -384,21 +381,19 @@ knitr::kable(head(globulus[, 1:3]))
 ```
 
 
-### Fitting an _animal model_
+## Fitting an _animal model_
 
 ```{r genetic, warning = FALSE}
 res.animal <- remlf90(fixed  = phe_X ~ 1,
                       random = ~ gg,
-                      ## <b>
                       genetic = list(model = 'add_animal', 
                                      pedigree = globulus[, 1:3],
                                      id = 'self'), 
-                      ## </b>
                       data = globulus)
 ```
 
 
-### Animal model: results
+## Animal model: results
 
 ```{r genetic_result, warning = FALSE}
 summary(res.animal)
@@ -408,7 +403,7 @@ summary(res.animal)
 - The (additive) `genetic` effect explains **part** of the formerly residual variance
 
 
-### Extracting Predicted Breeding Values
+## Extracting Predicted Breeding Values
 
 ```{r PBV, fig.show = 'hold'}
 # Predicted Breeding Values
@@ -427,7 +422,7 @@ qplot(fitted(res.animal), phe_X,
 ```
 
 
-### Handling pedigrees
+## Handling pedigrees
 
 - The pedigree needs to meet certain conditions
 
@@ -451,7 +446,7 @@ qplot(fitted(res.animal), phe_X,
 
 
 
-### What is spatial autocorrelation
+## What is spatial autocorrelation
 
 - The **residuals** of any LMM must be **noise**
 
@@ -466,7 +461,7 @@ qplot(fitted(res.animal), phe_X,
 - This is why experiments are randomized into spatial **blocks**
 
 
-### Diagnosing spatial autocorrelation | residuals spatial plot
+## Diagnosing spatial autocorrelation | residuals spatial plot
 
 - You can `plot()` the spatial arrangement of various model components (e.g. residuals)
 
@@ -484,7 +479,7 @@ plot(res.animal, 'resid')
 ```
 
 
-### Diagnosing spatial autocorrelation | variograms of residuals
+## Diagnosing spatial autocorrelation | variograms of residuals
 
 - Plot the **variogram of residuals** with `variogram()`
 
@@ -494,7 +489,7 @@ variogram(res.animal)
 
 
 
-### Interpreting the variograms
+## Interpreting the variograms
 
 - Isotropic variogram: 
 $$
@@ -534,7 +529,7 @@ ggplot(coord, aes(x, y)) +
 
 
 
-### Interpreting the variograms
+## Interpreting the variograms
 
 - Row/Column variogram: 
 $$
@@ -567,7 +562,7 @@ ggplot(coord, aes(x, y)) +
 
 
 
-### Interpreting the variograms
+## Interpreting the variograms
 
 - Anisotropic variogram: 
 $$
@@ -599,7 +594,7 @@ ggplot(coord, aes(x, y)) +
 
 
 
-### Accounting for spatial autocorrelation
+## Accounting for spatial autocorrelation
 
 - Include an explicit **spatial effect** in the model
 
@@ -611,7 +606,7 @@ ggplot(coord, aes(x, y)) +
     - Most neighbours are within the same block (i.e. share the same effect)
     
 
-### The `blocks` model
+## The `blocks` model
 
 ```{r spatial-blocks, warning = FALSE}
 # The genetic component (DRY)
@@ -622,11 +617,9 @@ gen.globulus <- list(model    = 'add_animal',
 res.blk <- remlf90(fixed   = phe_X ~ 1,
                    random  = ~ gg,
                    genetic = gen.globulus, 
-                   ## <b>
                    spatial = list(model = 'blocks', 
                                   coord  = globulus[, c('x', 'y')],
                                   id = 'bl'), 
-                   ## </b>
                    data    = globulus)
 ```
 
@@ -636,7 +629,7 @@ res.blk <- remlf90(fixed   = phe_X ~ 1,
     - `blocks` behaves as expected, even if `bl` is not a **factor**
 
 
-### Animal-spatial model: results
+## Animal-spatial model: results
 
 ```{r genetic-spatial_result, warning = FALSE}
 summary(res.blk)
@@ -645,7 +638,7 @@ summary(res.blk)
 - Now the additive-genetic variance increased! ($3.6$ before)
 
 
-### Variogram of residuals
+## Variogram of residuals
 
 ```{r genetic-spatial_variogram, fig.width = 6, fig.height = 5, echo = FALSE}
 variogram(res.blk)
@@ -655,7 +648,7 @@ variogram(res.blk)
 
 
 
-### B-Splines model
+## B-Splines model
 
 - A continuous and smooth spatial surface built from a linear combination of **basis** functions
 - The coefficients are modelled as a random effect
@@ -665,15 +658,13 @@ variogram(res.blk)
 res.spl  <- remlf90(fixed   = phe_X ~ 1,
                     random  = ~ gg,
                     genetic = gen.globulus, 
-                   ## <b>
                     spatial = list(model   = 'splines', 
                                    coord   = globulus[, c('x','y')]), 
-                   ## </b>
                     data    = globulus, method  = 'em')
 ```
 
 
-### Autoregressive model
+## Autoregressive model
 
 - A separable kronecker product of First order Autoregressive processes on the rows and the colums
 
@@ -681,17 +672,15 @@ res.spl  <- remlf90(fixed   = phe_X ~ 1,
 res.ar1  <- remlf90(fixed   = phe_X ~ 1,
                     random  = ~ gg,
                     genetic = gen.globulus, 
-                    ## <b>
                     spatial = list(model = 'AR', 
                                    coord = globulus[, c('x','y')]), 
-                    ## </b>
                     data    = globulus)
 
 ```
 
 
 
-### Change in model residuals
+## Change in model residuals
 
 - We preserve the scale by using `compare.plots()`
 
@@ -704,7 +693,7 @@ compare.plots(
 ```
 
 
-### Comparison of spatial components
+## Comparison of spatial components
 
 
 ```{r spatial-components, fig.width = 8}
@@ -715,7 +704,7 @@ compare.plots(list(Blocks  = plot(res.blk, type = 'spatial'),
 ```
 
 
-### Prediction of the spatial effect in unobserved locations
+## Prediction of the spatial effect in unobserved locations
 
 - The type `fullspatial` fills the holes (when possible)
 
@@ -730,7 +719,7 @@ compare.plots(list(Blocks  = plot(res.blk, type = 'fullspatial'),
 
 
 
-### Spatial parameters | Number of knots of a `splines` model
+## Spatial parameters | Number of knots of a `splines` model
 
 - The smoothness of the spatial surface can be controlled modifying the number of base functions
 
@@ -750,7 +739,7 @@ ggplot(transform(data.frame(x = 10:1e3),
 
 
 
-### Spatial parameters | Autoregressive parameters of a `AR` model
+## Spatial parameters | Autoregressive parameters of a `AR` model
 
 - Analogously, the _patchiness_ of the `AR` effects can be controlled by the autoregressive parameter for each dimension
 
@@ -761,7 +750,7 @@ ggplot(transform(data.frame(x = 10:1e3),
 - It returns also the full table of combinations and likelihoods in `res$rho`
 
 
-### Exercise | Tuning spatial parameters
+## Exercise | Tuning spatial parameters
 
 - Tuning parameters:
     - model `splines`: `n.knots`
@@ -782,7 +771,7 @@ rho.grid <- expand.grid(rho_r = seq(.7, .95, length = 4),
 
 
 
-### Spatial #1 | B-splines model with increased `nok`
+## Spatial #1 | B-splines model with increased `nok`
 
 - `nok` were (6, 6) by default (see `summary()`)
 
@@ -803,7 +792,7 @@ summary(res.spl99)
 
 
 
-### Spatial #2 | Visualize log-likelihoods
+## Spatial #2 | Visualize log-likelihoods
 ```{r spatial-exercise-2, purl = FALSE}
 qplot(rho_r, rho_c,
       fill = loglik,
@@ -816,7 +805,7 @@ kable(res.ar1$rho)
 ```
 
 
-### Spatial #3 | Refine grid
+## Spatial #3 | Refine grid
 ```{r spatial-exercise-3, purl = FALSE, warning=FALSE}
 res.ar.grid  <- remlf90(fixed  = phe_X ~ gg,
                         genetic = list(model = 'add_animal', 
@@ -838,7 +827,7 @@ summary(res.ar.grid)
 
 # Competition
 
-### Theoretical model
+## Theoretical model
 
 
 ![Competition model](img/competition_model.png)
@@ -855,7 +844,7 @@ summary(res.ar.grid)
 
 
 
-### Permanent Environmental Effect (pec)
+## Permanent Environmental Effect (pec)
 
 - **Optional** effect with **environmental** (rather than genetic) basis
 
@@ -863,7 +852,7 @@ summary(res.ar.grid)
 
 
 
-### Simulation of data
+## Simulation of data
 
 **breedR** implements a convenient dataset **simulator** which keeps a similar syntax.
 
@@ -893,9 +882,7 @@ S <- matrix(c(sigma2_a,
 
 set.seed(12345)
 simdat <- 
-  ## <b>
   breedR.sample.phenotype(
-    ## </b>
     fixed   = c(beta = 10),
     genetic = list(model = 'competition',
                    Nparents = Nparents,
@@ -920,14 +907,12 @@ dat <- subset(simdat,
 
 
 
-### Fitting a competition model
+## Fitting a competition model
 
 ```{r competition-fit, warning = FALSE}
 system.time(
   res.comp <- remlf90(fixed   = phenotype ~ 1,
-                      ## <b>
                       genetic = list(model = 'competition',
-                                     ## </b>
                                      pedigree = dat[, 1:3],
                                      id = 'self',
                                      coord = dat[, c('x', 'y')],
@@ -942,7 +927,7 @@ system.time(
 ```
 
 
-### True vs. estimated parameters
+## True vs. estimated parameters
 
 ```{r competition-results, results = 'asis', echo = FALSE, fig.width = 3}
 var.comp <- 
@@ -971,7 +956,7 @@ ggplot(var.comp, aes(True, Estimated)) +
 
 
 
-### Exercise | Competition models
+## Exercise | Competition models
 
 1. Plot the true vs predicted: 
     - direct and competition Breeding Values
@@ -989,7 +974,7 @@ ggplot(var.comp, aes(True, Estimated)) +
 
 
 
-### Competition #1 | True vs. predicted components
+## Competition #1 | True vs. predicted components
 ```{r competition-exercise-1, purl = FALSE}
 comp.pred <-
   rbind(
@@ -1014,7 +999,7 @@ ggplot(comp.pred,
   facet_grid(~ Component)
 ```
 
-### Competition #2 | Map of residuals and their variogram
+## Competition #2 | Map of residuals and their variogram
 ```{r competition-exercise-2, purl = FALSE, fig.show = 'hold'}
 plot(res.comp, type = 'resid')
 variogram(res.comp)
@@ -1027,7 +1012,7 @@ variogram(res.comp)
 # Prediction
 
 
-### Predicting values for unobserved trees
+## Predicting values for unobserved trees
 
 - You can predict the Breeding Value of an **unmeasured tree**
 
@@ -1039,7 +1024,7 @@ variogram(res.comp)
 
 
 
-### Leave-one-out cross-validation
+## Leave-one-out cross-validation
 
 - Re-fit the simulated competition data with one measurement removed
 
@@ -1085,7 +1070,7 @@ knitr::kable(round(valid.pred, 2))
 
 
 
-### Exercise | Cross validation
+## Exercise | Cross validation
 
 1. Extend the last table to include the predicted value when the phenotype is measured
 
@@ -1100,7 +1085,7 @@ knitr::kable(round(valid.pred, 2))
 
 
 
-### Cross-validation #1 | Include prediction with full data
+## Cross-validation #1 | Include prediction with full data
 ```{r prediction-exercise-1, purl = FALSE, results = 'asis'}
 valid.pred$Pred.full <-
   c(c(sapply(res.comp$genetic$fit,
@@ -1111,7 +1096,7 @@ kable(round(valid.pred[,c(1,3,2)],
             2))
 ```
 
-### Cross-validation #2 | Perform cross-validation on 1/10th of the observations
+## Cross-validation #2 | Perform cross-validation on 1/10th of the observations
 ```{r prediction-exercise-2, purl = FALSE, warning = FALSE, echo = 1:4, results = 'asis'}
 rm.idx <- sample(nrow(dat),
                  nrow(dat)/10)
@@ -1149,7 +1134,7 @@ var.comp <-
 knitr::kable(var.comp)
 ```
 
-### Cross-validation #3 | MSE of Prediction
+## Cross-validation #3 | MSE of Prediction
 ```{r prediction-exercise-3, purl = FALSE}
 true.exp.cv <- with(dat[rm.idx, ], phenotype - resid)
 sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2))
@@ -1161,7 +1146,7 @@ sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2))
 
 # Some more features
 
-### Metagene interface
+## Metagene interface
 
 - We have used simulated data from the [`metagene`](http://www.igv.fi.cnr.it/noveltree/) software
 
@@ -1178,7 +1163,7 @@ sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2))
     - `sim.spatial()` simulates some spatial autocorrelation
 
 
-### Simulation framework
+## Simulation framework
 
 - The function `breedR.sample.phenotype()` simulates datasets from all the model structures available in **breedR**
 
@@ -1187,7 +1172,7 @@ sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2))
 - See `?simulation` for details
 
 
-### Remote computation
+## Remote computation
 
 **If** you have access to a **Linux** server through **SSH**, you can perform computations remotely
 
@@ -1200,7 +1185,7 @@ sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2))
 - See `?remote` for details
 
 
-### Package options
+## Package options
 
 - **breedR** features a list of configurable options 
 

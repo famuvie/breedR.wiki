@@ -10,6 +10,7 @@ Start having a **breedR**'s [overview](Overview) wich covers the following topic
 -   [Prediction](Overview#prediction)
 -   [Some more features](Overview#some-more-features)
 
+Note: there are a few LaTeX equations that are not rendered correctly within GitHub (hopefully soon [corrected](https://github.com/github/markup/issues/274)). You might want to check the [pdf version](Overview.pdf) instead.
 
 For details on specific matters, check the following
 

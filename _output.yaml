@@ -2,3 +2,8 @@ md_document:
   variant: markdown
   toc: false
   toc_depth: 1
+pdf_document:
+  toc: true
+  toc_depth: 1
+  number_sections: true
+  keep_tex: false

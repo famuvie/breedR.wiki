@@ -10,7 +10,7 @@ level for each observed mating.
 We illustrate the methods with the following simulated data. Note that
 in this example the males and females are different individuals (and
 thus, they have different codes). However, monoic species can be set up
-as dialells, which simply means that some or all of the codes (and GCAs)
+as diallels, which simply means that some or all of the codes (and GCAs)
 will be shared. Otherwise, the example still applies.
 
 Note also that while the GCAs are sampled using the base population's
@@ -20,6 +20,11 @@ with half-that variance. This is standard theory.
 ``` {.r}
 ## Setup
 library(breedR)
+```
+
+    ## Loading required package: sp
+
+``` {.r}
 library(ggplot2)
 set.seed(123)
 
@@ -106,11 +111,11 @@ The first method uses two independent unstructured random effects for
 the GCAs of the mother and the father trees respectively.
 
 Note that `remlf90` will estimate two independent variances for these
-effects, while in reality they are the same. However, we do not have a
-way to specify that currently in **breedR**. It will be possible soon,
+effects, while in reality they are the same. However, we currently do
+not have a way to specify that in **breedR**. It will be possible soon,
 when we implement the [generic
-model](https://github.com/famuvie/breedR/issues/23). Therefore, this
-approach is currently sub-efficient.
+model](https://github.com/famuvie/breedR/issues/23). Therefore, **this
+approach is currently sub-efficient**.
 
 Furthermore, the `female` and `male` effects represent actually **half**
 of the Breeding Value contributed by both parents. So their variance is
@@ -131,10 +136,14 @@ res <- remlf90(y ~ 1,
 ## Here, the effects 'female' and 'male' are both estimating GCA/2
 ## therefore, their variances are Var(GCA)/4 = sigma_g/4
 ## So, a point estimator for sigma_g would be:
-sigma_g.est <- 4 * mean(res$var[c('female', 'male'), 1])  # 5.5
+(sigma_g.est <- 4 * mean(res$var[c('female', 'male'), 1]))
+```
+
+    ## [1] 5.5054
+
+``` {.r}
 ## while the BLUPs
 PGCA <- c(ranef(res)$male$value, ranef(res)$female$value)
-
 
 ## Check fit
 qplot(dat$eta, fitted(res)) + geom_abline(int=0, sl=1)

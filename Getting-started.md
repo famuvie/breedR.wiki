@@ -17,3 +17,5 @@ For details on specific matters, check the following
 ### breedR Guides
 
 - [Handling pedigrees](Handling-pedigrees)
+
+- [General and Specific Combining Abilities (GCA, SCA) in factorial models](General-and-Specific-Combining-Abilities)

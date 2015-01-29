@@ -1,10 +1,11 @@
 ### Spatial models
 
-**Kronecker product of first-order autoregressive models in rows and columns (AR1 x AR1 )**
-`model = 'AR'`
+**Kronecker product of first-order autoregressive models in rows and columns (AR1 x AR1 )** `model = 'AR'`
 
-**Tensor product of B-splines**
-`model = 'splines'`
+(Dutkowski et al., 2002)
+
+**Tensor product of B-splines** `model = 'splines'`
+
 (Cappa and Cantet, 2007)
 
 
@@ -30,4 +31,6 @@
 * AI-REML don't mix well with the B-splines spatial model. Use EM-REML instead
 
 ### References
-**E Cappa and R Cantet (2007)** Bayesian estimation of a surface to account for a spatial trend using penalized splines in an individual-tree mixed model. _Canadian Journal of Forest Research_, **37**(12): 2677-2688 [link](http://www.nrcresearchpress.com/doi/abs/10.1139/X07-116)
+**E Cappa and R Cantet (2007)** Bayesian estimation of a surface to account for a spatial trend using penalized splines in an individual-tree mixed model. [_Canadian Journal of Forest Research_, **37**(12): 2677-2688](http://dx.doi.org/10.1139/x07-116)
+
+**G W Dutkowski, J Costa e Silva, A R Gilmour, G A López (2002)** Spatial analysis methods for forest genetic trials. [_Canadian Journal of Forest Research_, **32**(12):2201-2214](http://dx.doi.org/10.1139/x02-111)

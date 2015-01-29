@@ -266,7 +266,7 @@ random = ~ gg * factor(mum)
 - Example: `gg` and `block` are crossed factors
 ```{r interaction-workaround}
 dat <- transform(globulus,
-                 interaction = factor(paste(gg, bl, sep = '.')))
+                 interaction = factor(gg:bl))
 random = ~ gg + bl + interaction
 ```
 
@@ -295,7 +295,7 @@ res.h <- remlf90(fixed = phe_X ~ 1,
 ```{r factorial-exercise, purl=FALSE, warning=FALSE}
 # Interaction variable
 globulus.f <- transform(globulus,
-                        gg_bl = factor(paste(gg, bl, sep = '.')))
+                        gg_bl = factor(gg:bl))
 
 res.f <- remlf90(fixed = phe_X ~ 1,
                  random = ~ gg + bl + gg_bl,

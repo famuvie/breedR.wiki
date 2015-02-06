@@ -4,9 +4,9 @@ library(rmarkdown)
 ## Preprocessing
 
 ## Overview
-render('Overview.Rmd',
-       output_format = c('md_document', 'pdf_document'))
+render('vignettes/Overview.Rmd',
+       output_format = c('md_document', 'pdf_document'), clean = FALSE)
 
 ## GCAs and SCAs
-render('General-and-Specific-Combining-Abilities.Rmd',
+render('vignettes/General-and-Specific-Combining-Abilities.Rmd',
        output_format = c('md_document'))

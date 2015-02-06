@@ -1,30 +1,18 @@
-In a factorial design (either complete or not) the *General Combining
-Ability* (GCA) of a parent is its **Breeding Value**, while the
-*Specific Combinig Ability* (SCA) of a mating is the additional genetic
-value due to the **interaction** between those particular genotypes.
+-   Method 1: using unstructured random effects
+-   Method 2: using the implicit pedigree
+-   Final remarks
 
-We propose **two alternative ways** of getting BLUPs for the GCAs. While
-for the SCAs we will simply use an unstructured random effect with one
-level for each observed mating.
+In a factorial design (either complete or not) the *General Combining Ability* (GCA) of a parent is its **Breeding Value**, while the *Specific Combinig Ability* (SCA) of a mating is the additional genetic value due to the **interaction** between those particular genotypes.
 
-We illustrate the methods with the following simulated data. Note that
-in this example the males and females are different individuals (and
-thus, they have different codes). However, monoic species can be set up
-as diallels, which simply means that some or all of the codes (and GCAs)
-will be shared. Otherwise, the example still applies.
+We propose **two alternative ways** of getting BLUPs for the GCAs. While for the SCAs we will simply use an unstructured random effect with one level for each observed mating.
 
-Note also that while the GCAs are sampled using the base population's
-additive-genetic variance, the intra-family breeding values are sampled
-with half-that variance. This is standard theory.
+We illustrate the methods with the following simulated data. Note that in this example the males and females are different individuals (and thus, they have different codes). However, monoic species can be set up as diallels, which simply means that some or all of the codes (and GCAs) will be shared. Otherwise, the methods still apply.
+
+Note also that while the GCAs are sampled using the base population's additive-genetic variance, the intra-family breeding values are sampled with half-that variance. This is standard theory.
 
 ``` {.r}
 ## Setup
 library(breedR)
-```
-
-    ## Loading required package: sp
-
-``` {.r}
 library(ggplot2)
 set.seed(123)
 
@@ -107,21 +95,11 @@ str(dat)
 Method 1: using unstructured random effects
 -------------------------------------------
 
-The first method uses two independent unstructured random effects for
-the GCAs of the mother and the father trees respectively.
+The first method uses two independent unstructured random effects for the GCAs of the mother and the father trees respectively.
 
-Note that `remlf90` will estimate two independent variances for these
-effects, while in reality they are the same. However, we currently do
-not have a way to specify that in **breedR**. It will be possible soon,
-when we implement the [generic
-model](https://github.com/famuvie/breedR/issues/23). Therefore, **this
-approach is currently sub-efficient**.
+Note that `remlf90` will estimate two independent variances for these effects, while in reality they are the same. However, we currently do not have a way to specify that in **breedR**. It will be possible soon, when we implement the [generic model](https://github.com/famuvie/breedR/issues/23). Therefore, **this approach is currently sub-efficient**.
 
-Furthermore, the `female` and `male` effects represent actually **half**
-of the Breeding Value contributed by both parents. So their variance is
-a **quarter** of the base population's additive-genetic variance. We
-will then use four times the mean of both estimates as an estimate of
-the additive-genetic variance.
+Furthermore, the `female` and `male` effects represent actually **half** of the Breeding Value contributed by both parents. So their variance is a **quarter** of the base population's additive-genetic variance. We will then use four times the mean of both estimates as an estimate of the additive-genetic variance.
 
 ``` {.r}
 ## Note that I would like to estimate only **one** GCA effect
@@ -143,25 +121,25 @@ res <- remlf90(y ~ 1,
 
 ``` {.r}
 ## while the BLUPs
-PGCA <- c(ranef(res)$male$value, ranef(res)$female$value)
+PGCA <- c(ranef(res)$male, ranef(res)$female)
 
 ## Check fit
 qplot(dat$eta, fitted(res)) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-parents-effects-1.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-1.png)
 
 ``` {.r}
 qplot(GCA, PGCA) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-parents-effects-2.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-2.png)
 
 ``` {.r}
-qplot(SCA, ranef(res)$SCA$value) + geom_abline(int=0, sl=1)
+qplot(SCA, ranef(res)$SCA) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-parents-effects-3.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-3.png)
 
 ``` {.r}
 summary(res)
@@ -169,8 +147,8 @@ summary(res)
 
     ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
-    ##    AIC     BIC logLik
-    ##  17152 unknown  -8572
+    ##    AIC   BIC logLik
+    ##  17152 17177  -8572
     ## 
     ## Variance components:
     ##          Estimated variances    S.E.
@@ -186,9 +164,7 @@ summary(res)
 Method 2: using the implicit pedigree
 -------------------------------------
 
-With this approach we estimate **directly** the genetic variance of the
-base population, and predict the Breeding Values of all individuals,
-including the parents (i.e. the GCAs).
+With this approach we estimate **directly** the genetic variance of the base population, and predict the Breeding Values of all individuals, including the parents (i.e. the GCAs).
 
 The SCAs are again fitted as an unstructured random effect.
 
@@ -204,22 +180,22 @@ res.add <- remlf90(y ~ 1,
 qplot(dat$eta, fitted(res.add)) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-pedigree-1.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-1.png)
 
 ``` {.r}
 # Predicted GCAs for the parents
-PGCA.add <- ranef(res.add)$genetic[do.call('c', parents.codes), ]
-qplot(GCA, PGCA.add$value) + geom_abline(int=0, sl=1)
+PGCA.add <- ranef(res.add)$genetic[do.call('c', parents.codes)]
+qplot(GCA, PGCA.add) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-pedigree-2.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-2.png)
 
 ``` {.r}
 # Predicted SCAs for the families
-qplot(SCA, ranef(res.add)$SCA$value) + geom_abline(int=0, sl=1)
+qplot(SCA, ranef(res.add)$SCA) + geom_abline(int=0, sl=1)
 ```
 
-![](./General-and-Specific-Combining-Abilities_files/figure-markdown/factorial-pedigree-3.png)
+![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-3.png)
 
 ``` {.r}
 summary(res)
@@ -227,8 +203,8 @@ summary(res)
 
     ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
-    ##    AIC     BIC logLik
-    ##  17152 unknown  -8572
+    ##    AIC   BIC logLik
+    ##  17152 17177  -8572
     ## 
     ## Variance components:
     ##          Estimated variances    S.E.
@@ -244,12 +220,8 @@ summary(res)
 Final remarks
 -------------
 
--   You can derive point estimates of Heritabilities using the resulting
-    variance estimates
+-   You can derive point estimates of Heritabilities using the resulting variance estimates
 
--   The GCA and SCA BLUPs can be extracted with the `ranef` expressions
-    above
+-   The GCA and SCA BLUPs can be extracted with the `ranef` expressions above
 
--   Note that the log-likelihood of both models is exactly the same,
-    while AIC penalizes slightly the first approach because it has one
-    extra parameter.
+-   Note that the log-likelihood of both models is exactly the same, while AIC penalizes slightly the first approach because it has one extra parameter.

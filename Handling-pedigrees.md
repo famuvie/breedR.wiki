@@ -130,7 +130,7 @@ length(ranef(res.raw)$genetic)
 identical(ped.fix, get_pedigree(res.raw))
 ```
 
-    ## [1] FALSE
+    ## [1] TRUE
 
 Recovering Breeding Values in the original coding
 -------------------------------------------------

@@ -107,14 +107,14 @@ Linear Mixed Models with unstructured random effects
 Example dataset
 ---------------
 
-|self|dad|mum|gen|gg|bl|phe\_X|x|y|
-|---:|--:|--:|:--|:--|:--|-----:|--:|--:|
-|69|0|64|1|14|13|15.756|0|0|
-|70|0|41|1|4|13|11.141|3|0|
-|71|0|56|1|14|13|19.258|6|0|
-|72|0|55|1|14|13|4.775|9|0|
-|73|0|22|1|8|13|19.099|12|0|
-|74|0|50|1|14|13|19.258|15|0|
+|  self|  dad|  mum| gen | gg  | bl  |  phe\_X|    x|    y|
+|-----:|----:|----:|:----|:----|:----|-------:|----:|----:|
+|    69|    0|   64| 1   | 14  | 13  |  15.756|    0|    0|
+|    70|    0|   41| 1   | 4   | 13  |  11.141|    3|    0|
+|    71|    0|   56| 1   | 14  | 13  |  19.258|    6|    0|
+|    72|    0|   55| 1   | 14  | 13  |   4.775|    9|    0|
+|    73|    0|   22| 1   | 8   | 13  |  19.099|   12|    0|
+|    74|    0|   50| 1   | 14  | 13  |  19.258|   15|    0|
 
     ## Eucalyptus Globulus dataset
     ## Thanks to Eduardo Cappa and Pablo Pathauer
@@ -152,7 +152,7 @@ Specify the *genetic group* `gg` as an **unstructured random effect** using the 
 \end{aligned}
 \]
 
-``` {.r}
+``` r
 res <- remlf90(fixed  = phe_X ~ 1,
                random = ~ gg,
                data   = globulus)
@@ -167,7 +167,7 @@ Initial variances specification
 
 To avoid the warning, initial values for *all* the variance components must be made explicit using the argument `var.ini`:
 
-``` {.r}
+``` r
 res <- remlf90(fixed = phe_X ~ 1,
                random = ~ gg,
                var.ini = list(gg = 2, resid = 10),
@@ -179,7 +179,7 @@ Although in most cases the results will not change at all, we encourage to give 
 Exploring the results
 ---------------------
 
-``` {.r}
+``` r
 summary(res)
 ```
 
@@ -204,7 +204,7 @@ summary(res)
 Further *extractor* functions
 -----------------------------
 
-``` {.r}
+``` r
 fixef(res)
 ```
 
@@ -212,7 +212,7 @@ fixef(res)
     ##      value      s.e.
     ## 1 14.79913 0.4910935
 
-``` {.r}
+``` r
 ranef(res)
 ```
 
@@ -236,7 +236,7 @@ ranef(res)
 Further *extractor* functions
 -----------------------------
 
-``` {.r}
+``` r
 qplot(
       fitted(res),
       globulus$phe_X) +
@@ -247,20 +247,20 @@ qplot(
 
 ![](Overview_files/figure-markdown_github/extraction-2-1.png)
 
-``` {.r}
+``` r
 str(resid(res))
 ```
 
     ##  Named num [1:1021] 1.3 -1.12 4.8 -9.68 3.43 ...
     ##  - attr(*, "names")= chr [1:1021] "1" "2" "3" "4" ...
 
-``` {.r}
+``` r
 extractAIC(res)
 ```
 
     ## [1] 5863.716
 
-``` {.r}
+``` r
 logLik(res)
 ```
 
@@ -275,25 +275,25 @@ Hierarchical and Factorial models
 
 Nested factors
 
-|mum|gg|
-|--:|:--|
-|A|1|
-|A|2|
-|B|3|
-|B|4|
+|  mum| gg  |
+|----:|:----|
+|    A| 1   |
+|    A| 2   |
+|    B| 3   |
+|    B| 4   |
 
 Crossed factors
 
-|mum|gg|
-|--:|:--|
-|A|1|
-|A|2|
-|B|1|
-|B|2|
+|  mum| gg  |
+|----:|:----|
+|    A| 1   |
+|    A| 2   |
+|    B| 1   |
+|    B| 2   |
 
 -   Otherwise, in both cases we specify the same thing
 
-``` {.r}
+``` r
 random = ~ gg + factor(mum)  # note that mum is numeric
 ```
 
@@ -304,7 +304,7 @@ Interactions
 
 -   Standard `R` notation:
 
-``` {.r}
+``` r
 random = ~ gg * factor(mum)
 ```
 
@@ -314,7 +314,7 @@ random = ~ gg * factor(mum)
 
 -   Example: `gg` and `block` are crossed factors
 
-``` {.r}
+``` r
 dat <- transform(globulus,
                  interaction = factor(gg:bl))
 random = ~ gg + bl + interaction
@@ -334,13 +334,13 @@ Exercise | Hierarchical and Factorial models
 Hierarchical and Factorial models \#1 | Fitting models
 ------------------------------------------------------
 
-``` {.r}
+``` r
 res.h <- remlf90(fixed = phe_X ~ 1,
                  random = ~ factor(mum) + gg,
                  data = globulus)
 ```
 
-``` {.r}
+``` r
 # Interaction variable
 globulus.f <- transform(globulus,
                         gg_bl = factor(gg:bl))
@@ -356,7 +356,7 @@ Hierarchical and Factorial models \#2 | Hierarchical model
 -   The family effect is not very **important**, in terms of explained variance
 -   However, the model is a bit better with it (AIC, logLik)
 
-``` {.r}
+``` r
 summary(res)
 ```
 
@@ -374,7 +374,7 @@ summary(res)
     ##            value   s.e.
     ## Intercept 14.799 0.4911
 
-``` {.r}
+``` r
 summary(res.h)
 ```
 
@@ -400,7 +400,7 @@ Hierarchical and Factorial models \#3 | Factorial model
 -   (apart from the fact that it makes no sense at all, and shuld not have been even considered in the first place)
 -   compare with the model without interaction
 
-``` {.r}
+``` r
 summary(res.f)
 ```
 
@@ -420,7 +420,7 @@ summary(res.f)
     ##            value  s.e.
     ## Intercept 14.764 0.653
 
-``` {.r}
+``` r
 ## result without interaction
 res.f0 <- remlf90(fixed  = phe_X ~ 1,
                   random = ~ gg + bl,
@@ -463,19 +463,19 @@ Specifying a *pedigree*
     -   use the **family code** as the identification of a fictitious **mother**
     -   use `0` or `NA` as codes for the **unknown fathers**
 
-|self|dad|mum|
-|---:|--:|--:|
-|69|0|64|
-|70|0|41|
-|71|0|56|
-|72|0|55|
-|73|0|22|
-|74|0|50|
+|  self|  dad|  mum|
+|-----:|----:|----:|
+|    69|    0|   64|
+|    70|    0|   41|
+|    71|    0|   56|
+|    72|    0|   55|
+|    73|    0|   22|
+|    74|    0|   50|
 
 Fitting an *animal model*
 -------------------------
 
-``` {.r}
+``` r
 res.animal <- remlf90(fixed  = phe_X ~ 1,
                       random = ~ gg,
                       genetic = list(model = 'add_animal', 
@@ -487,7 +487,7 @@ res.animal <- remlf90(fixed  = phe_X ~ 1,
 Animal model: results
 ---------------------
 
-``` {.r}
+``` r
 summary(res.animal)
 ```
 
@@ -512,7 +512,7 @@ summary(res.animal)
 Extracting Predicted Breeding Values
 ------------------------------------
 
-``` {.r}
+``` r
 ## Predicted Breeding Values
 # for the full pedigree first, and for the observed individuals
 # by matrix multiplication with the incidence matrix
@@ -571,7 +571,7 @@ Diagnosing spatial autocorrelation | residuals spatial plot
 
 -   Do you see any **signal** in the background?
 
-``` {.r}
+``` r
 ## Since coordinates have not
 ## been passed before they 
 ## must be provided explicitly.
@@ -587,7 +587,7 @@ Diagnosing spatial autocorrelation | variograms of residuals
 
 -   Plot the **variogram of residuals** with `variogram()`
 
-``` {.r}
+``` r
 variogram(res.animal)
 ```
 
@@ -647,7 +647,7 @@ Accounting for spatial autocorrelation
 The `blocks` model
 ------------------
 
-``` {.r}
+``` r
 # The genetic component (DRY)
 gen.globulus <- list(model    = 'add_animal', 
                      pedigree = globulus[, 1:3],
@@ -669,7 +669,7 @@ res.blk <- remlf90(fixed   = phe_X ~ 1,
 Animal-spatial model: results
 -----------------------------
 
-``` {.r}
+``` r
 summary(res.blk)
 ```
 
@@ -704,7 +704,7 @@ B-Splines model
 -   A continuous and smooth spatial surface built from a linear combination of **basis** functions
 -   The coefficients are modelled as a random effect
 
-``` {.r}
+``` r
 ## Use the `em` method! `ai` does not like splines
 res.spl  <- remlf90(fixed   = phe_X ~ 1,
                     random  = ~ gg,
@@ -719,7 +719,7 @@ Autoregressive model
 
 -   A separable kronecker product of First order Autoregressive processes on the rows and the colums
 
-``` {.r}
+``` r
 res.ar1  <- remlf90(fixed   = phe_X ~ 1,
                     random  = ~ gg,
                     genetic = gen.globulus, 
@@ -733,7 +733,7 @@ Change in model residuals
 
 -   We preserve the scale by using `compare.plots()`
 
-``` {.r}
+``` r
 compare.plots(
   list(`Animal model only` = plot(res.animal, 'residuals'),
        `Animal/blocks model` = plot(res.blk, 'residuals'),
@@ -746,7 +746,7 @@ compare.plots(
 Comparison of spatial components
 --------------------------------
 
-``` {.r}
+``` r
 compare.plots(list(Blocks  = plot(res.blk, type = 'spatial'),
                    Splines = plot(res.spl, type = 'spatial'),
                    AR1xAR1 = plot(res.ar1, type = 'spatial')))
@@ -761,7 +761,7 @@ Prediction of the spatial effect in unobserved locations
 
 -   See `?plot.remlf90`
 
-``` {.r}
+``` r
 compare.plots(list(Blocks  = plot(res.blk, type = 'fullspatial'),
                    Splines = plot(res.spl, type = 'fullspatial'),
                    AR1xAR1 = plot(res.ar1, type = 'fullspatial')))
@@ -806,7 +806,7 @@ Exercise | Tuning spatial parameters
 
 3.  Refine the grid around the most likely values, and refit using `rho = rho.grid`, where
 
-``` {.r}
+``` r
 rho.grid <- expand.grid(rho_r = seq(.7, .95, length = 4),
                         rho_c = seq(.7, .95, length = 4))
 ```
@@ -818,7 +818,7 @@ Spatial \#1 | B-splines model with increased `nok`
 
 -   `nok` were (6, 6) by default (see `summary()`)
 
-``` {.r}
+``` r
 res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
                       genetic = gen.globulus,
                       spatial = list(model   = 'splines', 
@@ -862,7 +862,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
 Spatial \#2 | Visualize log-likelihoods
 ---------------------------------------
 
-``` {.r}
+``` r
 qplot(rho_r, rho_c,
       fill = loglik,
       geom = 'tile',
@@ -871,29 +871,29 @@ qplot(rho_r, rho_c,
 
 ![](Overview_files/figure-markdown_github/spatial-exercise-2-1.png)
 
-|rho\_r|rho\_c|loglik|
-|-----:|-----:|-----:|
-|-0.8|-0.8|-2925.664|
-|-0.2|-0.8|-2925.665|
-|0.2|-0.8|-2925.656|
-|0.8|-0.8|-2925.636|
-|-0.8|-0.2|-2925.661|
-|-0.2|-0.2|-2925.655|
-|0.2|-0.2|-2925.023|
-|0.8|-0.2|-2876.893|
-|-0.8|0.2|-2925.656|
-|-0.2|0.2|-2925.647|
-|0.2|0.2|-2871.693|
-|0.8|0.2|-2849.814|
-|-0.8|0.8|-2925.646|
-|-0.2|0.8|-2890.606|
-|0.2|0.8|-2860.981|
-|0.8|0.8|-2828.017|
+|  rho\_r|  rho\_c|     loglik|
+|-------:|-------:|----------:|
+|    -0.8|    -0.8|  -2925.664|
+|    -0.2|    -0.8|  -2925.665|
+|     0.2|    -0.8|  -2925.656|
+|     0.8|    -0.8|  -2925.636|
+|    -0.8|    -0.2|  -2925.661|
+|    -0.2|    -0.2|  -2925.655|
+|     0.2|    -0.2|  -2925.023|
+|     0.8|    -0.2|  -2876.893|
+|    -0.8|     0.2|  -2925.656|
+|    -0.2|     0.2|  -2925.647|
+|     0.2|     0.2|  -2871.693|
+|     0.8|     0.2|  -2849.814|
+|    -0.8|     0.8|  -2925.646|
+|    -0.2|     0.8|  -2890.606|
+|     0.2|     0.8|  -2860.981|
+|     0.8|     0.8|  -2828.017|
 
 Spatial \#3 | Refine grid
 -------------------------
 
-``` {.r}
+``` r
 res.ar.grid  <- remlf90(fixed  = phe_X ~ gg,
                         genetic = list(model = 'add_animal', 
                                        pedigree = globulus[,1:3],
@@ -965,7 +965,7 @@ Simulation of data
 
 -   See `?simulation` for details on the syntax
 
-``` {.r}
+``` r
 # Simulation parameters
 grid.size <- c(x=20, y=25) # cols/rows
 coord <- expand.grid(sapply(grid.size,
@@ -1010,7 +1010,7 @@ dat <- subset(simdat,
 Fitting a competition model
 ---------------------------
 
-``` {.r}
+``` r
 system.time(
   res.comp <- remlf90(fixed   = phenotype ~ 1,
                       genetic = list(model = 'competition',
@@ -1028,19 +1028,19 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 108.831   0.403 109.293
+    ## 100.204   0.187 100.408
 
 True vs. estimated parameters
 -----------------------------
 
-||True|Estimated|
-|---|---:|--------:|
-|direct|2.0|2.50|
-|compet.|1.0|1.03|
-|correl.|-0.7|-0.76|
-|spatial|1.0|1.24|
-|pec|0.5|0.20|
-|residual|0.5|0.17|
+|          |  True|  Estimated|
+|----------|-----:|----------:|
+| direct   |   2.0|       2.50|
+| compet.  |   1.0|       1.03|
+| correl.  |  -0.7|      -0.76|
+| spatial  |   1.0|       1.24|
+| pec      |   0.5|       0.20|
+| residual |   0.5|       0.17|
 
 ![](Overview_files/figure-markdown_github/competition-results-plot-1.png)
 
@@ -1059,7 +1059,7 @@ Exercise | Competition models
 Competition \#1 | True vs. predicted components
 -----------------------------------------------
 
-``` {.r}
+``` r
 ## compute the predicted effects for the observations
 ## by matrix multiplication of the incidence matrix and the BLUPs
 pred <- list()
@@ -1102,7 +1102,7 @@ The predition of the Permanent Environmental Competition effect is not precisely
 Competition \#2 | Map of residuals and their variogram
 ------------------------------------------------------
 
-``` {.r}
+``` r
 plot(res.comp, type = 'resid')
 variogram(res.comp)
 ```
@@ -1130,7 +1130,7 @@ Leave-one-out cross-validation
 
 -   Afterwards, compare the predicted values for the **unmeasured** individuals with their true simulated values
 
-``` {.r}
+``` r
 rm.idx <- 8
 rm.exp <- with(dat[rm.idx, ],
                phenotype - resid)
@@ -1138,11 +1138,11 @@ dat.loo <- dat
 dat.loo[rm.idx, 'phenotype'] <- NA
 ```
 
-||True|Pred.loo|
-|---|---:|-------:|
-|direct BV|-1.48|0.11|
-|competition BV|0.46|0.36|
-|exp. phenotype|6.80|9.90|
+|                |   True|  Pred.loo|
+|----------------|------:|---------:|
+| direct BV      |  -1.48|      0.11|
+| competition BV |   0.46|      0.36|
+| exp. phenotype |   6.80|      9.90|
 
 Exercise | Cross validation
 ---------------------------
@@ -1157,7 +1157,7 @@ Exercise | Cross validation
 Cross-validation \#1 | Include prediction with full data
 --------------------------------------------------------
 
-``` {.r}
+``` r
 pred.BV.mat <- with(ranef(res.comp), cbind(`genetic-direct`,
                                            `genetic-competition`))
 
@@ -1172,16 +1172,16 @@ knitr::kable(round(valid.pred[,c(1,3,2)],
                    2))
 ```
 
-||True|Pred.full|Pred.loo|
-|---|---:|--------:|-------:|
-|direct BV|-1.48|-1.30|0.11|
-|competition BV|0.46|0.99|0.36|
-|exp. phenotype|6.80|7.29|9.90|
+|                |   True|  Pred.full|  Pred.loo|
+|----------------|------:|----------:|---------:|
+| direct BV      |  -1.48|      -1.30|      0.11|
+| competition BV |   0.46|       0.99|      0.36|
+| exp. phenotype |   6.80|       7.29|      9.90|
 
 Cross-validation \#2 | Perform cross-validation on 1/10th of the observations
 -----------------------------------------------------------------------------
 
-``` {.r}
+``` r
 rm.idx <- sample(nrow(dat),
                  nrow(dat)/10)
 dat.cv <- dat
@@ -1189,19 +1189,19 @@ dat.cv[rm.idx, 'phenotype'] <- NA
 ## Re-fit the model and build table
 ```
 
-||Fully.estimated|CV.estimated|
-|---|--------------:|-----------:|
-|direct|2.50|2.70|
-|compet.|1.03|0.87|
-|correl.|-0.76|-0.80|
-|spatial|1.24|1.03|
-|pec|0.20|0.51|
-|residual|0.17|0.13|
+|          |  Fully.estimated|  CV.estimated|
+|----------|----------------:|-------------:|
+| direct   |             2.50|          2.70|
+| compet.  |             1.03|          0.87|
+| correl.  |            -0.76|         -0.80|
+| spatial  |             1.24|          1.03|
+| pec      |             0.20|          0.51|
+| residual |             0.17|          0.13|
 
 Cross-validation \#3 | MSE of Prediction
 ----------------------------------------
 
-``` {.r}
+``` r
 true.exp.cv <- with(dat[rm.idx, ], phenotype - resid)
 round(sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2)), 2)
 ```
@@ -1259,7 +1259,7 @@ Package options
 
 -   see `?breedR.option` for details
 
-``` {.r}
+``` r
 breedR.getOption()
 ```
 

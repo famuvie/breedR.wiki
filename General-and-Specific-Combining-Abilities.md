@@ -10,7 +10,7 @@ We illustrate the methods with the following simulated data. Note that in this e
 
 Note also that while the GCAs are sampled using the base population's additive-genetic variance, the intra-family breeding values are sampled with half-that variance. This is standard theory.
 
-``` {.r}
+``` r
 ## Setup
 library(breedR)
 library(ggplot2)
@@ -79,7 +79,7 @@ print(table(dat[, c('male', 'female')]), zero.print = "")
     ##   14 40 40 40    40 40 40 40 40   
     ##   15 40    40 40    40       40 40
 
-``` {.r}
+``` r
 str(dat)
 ```
 
@@ -101,7 +101,7 @@ Note that `remlf90` will estimate two independent variances for these effects, w
 
 Furthermore, the `female` and `male` effects represent actually **half** of the Breeding Value contributed by both parents. So their variance is a **quarter** of the base population's additive-genetic variance. We will then use four times the mean of both estimates as an estimate of the additive-genetic variance.
 
-``` {.r}
+``` r
 ## Note that I would like to estimate only **one** GCA effect
 ## However, currently I need to specify two independent random effects with
 ## two independent variances, which account in reality for the same thing
@@ -119,7 +119,7 @@ res <- remlf90(y ~ 1,
 
     ## [1] 5.5054
 
-``` {.r}
+``` r
 ## while the BLUPs
 PGCA <- c(ranef(res)$male, ranef(res)$female)
 
@@ -129,19 +129,19 @@ qplot(dat$eta, fitted(res)) + geom_abline(int=0, sl=1)
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-1.png)
 
-``` {.r}
+``` r
 qplot(GCA, PGCA) + geom_abline(int=0, sl=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-2.png)
 
-``` {.r}
+``` r
 qplot(SCA, ranef(res)$SCA) + geom_abline(int=0, sl=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-3.png)
 
-``` {.r}
+``` r
 summary(res)
 ```
 
@@ -168,7 +168,7 @@ With this approach we estimate **directly** the genetic variance of the base pop
 
 The SCAs are again fitted as an unstructured random effect.
 
-``` {.r}
+``` r
 res.add <- remlf90(y ~ 1,
                    random  = ~ SCA,
                    genetic = list(model    = 'add_animal',
@@ -182,7 +182,7 @@ qplot(dat$eta, fitted(res.add)) + geom_abline(int=0, sl=1)
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-1.png)
 
-``` {.r}
+``` r
 # Predicted GCAs for the parents
 PGCA.add <- ranef(res.add)$genetic[do.call('c', parents.codes)]
 qplot(GCA, PGCA.add) + geom_abline(int=0, sl=1)
@@ -190,14 +190,14 @@ qplot(GCA, PGCA.add) + geom_abline(int=0, sl=1)
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-2.png)
 
-``` {.r}
+``` r
 # Predicted SCAs for the families
 qplot(SCA, ranef(res.add)$SCA) + geom_abline(int=0, sl=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-3.png)
 
-``` {.r}
+``` r
 summary(res)
 ```
 

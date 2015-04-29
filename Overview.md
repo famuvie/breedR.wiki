@@ -1028,7 +1028,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 100.204   0.187 100.408
+    ## 100.125   0.235 100.345
 
 True vs. estimated parameters
 -----------------------------

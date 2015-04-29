@@ -16,8 +16,8 @@ For details on specific matters, check the following
 
 ### breedR Guides
 
-- [Handling Pedigrees](Handling-pedigrees)
+- [Handling Pedigrees](Handling-pedigrees) ([pdf](Handling-pedigrees.pdf))
 
-- [General and Specific Combining Abilities (GCA, SCA) in factorial models](General-and-Specific-Combining-Abilities)
+- [General and Specific Combining Abilities (GCA, SCA) in factorial models](General-and-Specific-Combining-Abilities) ([pdf](General-and-Specific-Combining-Abilities.pdf))
 
-- [Additive-Genetic Models in Mixed Populations](Additive-Genetic-Models-in-Mixed-Populations)
+- [Additive-Genetic Models in Mixed Populations](Additive-Genetic-Models-in-Mixed-Populations) ([pdf](Additive-Genetic-Models-in-Mixed-Populations.pdf))

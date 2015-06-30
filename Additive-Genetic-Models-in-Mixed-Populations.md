@@ -101,6 +101,15 @@ A <- pedigreemm::getA(ped)
 
 ## Build the full incidence matrix
 Z <- as(dat$id, 'indMatrix')
+
+## Give the index vector of additive-genetic random effects
+## that belong to one subpopulation;
+## 'E', 'J' (founders) or 'EE', 'EJ' or 'JJ' (offspring).
+idx_pop <- function(x) {
+  if (nchar(x) == 1) grep(x, founders$id)
+  else
+    match(dat$id[dat$sp == x], as.data.frame(ped)$self)
+}
 ```
 
 Method 1: Hybrids as an independent population
@@ -115,15 +124,6 @@ The advantage is that it predicts the Breeding Values of the hybrid offspring. H
 ``` r
 ## Avoid estimating BLUPS for which we don't have information
 ## Otherwise, the run takes much longer (5 hs vs 6 min in this example)
-
-## Give the index vector of additive-genetic random effects
-## that belong to one subpopulation;
-## 'E', 'J' (founders) or 'EE', 'EJ' or 'JJ' (offspring).
-idx_pop <- function(x) {
-  if (nchar(x) == 1) grep(x, founders$id)
-  else
-    match(dat$id[dat$sp == x], as.data.frame(ped)$self)
-}
 
 ## A[idx_pop('EE'), idx_pop('JJ')]  # This is null: populations are independent
 Z_EE <- Z[, idx_pop('EE')]
@@ -149,7 +149,7 @@ res1 <- remlf90(y ~ sp,
 )
 ```
 
-    ## Warning in remlf90(y ~ sp, generic = list(E = list(incidence = Z_EE, covariance = A_EE), : No specification of initial variances.
+    ## No specification of initial variances.
     ##      Using default value of 1 for all variance components.
     ##      See ?breedR.getOption.
 
@@ -161,6 +161,9 @@ summary(res1)
     ##    Data: dat 
     ##    AIC   BIC logLik
     ##  10067 10091  -5029
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances   S.E.
@@ -223,7 +226,7 @@ res2 <- remlf90(y ~ sp,
 )
 ```
 
-    ## Warning in remlf90(y ~ sp, generic = list(E = list(incidence = Z_EE, covariance = A_EE), : No specification of initial variances.
+    ## No specification of initial variances.
     ##      Using default value of 1 for all variance components.
     ##      See ?breedR.getOption.
 
@@ -235,6 +238,9 @@ summary(res2)
     ##    Data: transform(dat) 
     ##    AIC   BIC logLik
     ##  10137 10172  -5062
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances    S.E.
@@ -296,9 +302,10 @@ Now, fit the model for several values of \(\lambda\) and maximize the likelihood
 
 ``` r
 ## Setup parallel computing
-library(doParallel)
-cl <- makeCluster(8)
-registerDoParallel(cl)
+# library(doParallel)
+# cl <- makeCluster(2)
+# registerDoParallel()
+# on.exit(stopCluster(cl))
 
 ## Introduce the corresponding scaling factors 
 ## in the relationship matrix
@@ -346,10 +353,33 @@ cond_lik <- function(x) {
   logLik(res)
 }
 
-lambda <- seq(.3, 1, length.out = 11)
+lambda <- seq(.3, 1, length.out = 5)
 
-# lik <- sapply(lambda, cond_lik)  # (sequential)
-lik <- foreach(x = seq.int(lambda), .combine = c) %dopar% cond_lik(lambda[x])
+lik <- sapply(lambda, cond_lik)  # (sequential)
+```
+
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+    ## 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+    ## 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+    ## 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+    ## 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+
+``` r
+# lik <- foreach(x = seq.int(lambda), .combine = c) %dopar% cond_lik(lambda[x])
 
 ggplot(data.frame(lambda, lik), aes(lambda, lik)) + 
   geom_line()
@@ -382,25 +412,9 @@ res3 <- remlf90(y ~ sp,
                 data = dat[dat$sp != 'EJ', ])
 ```
 
-    ## Warning in remlf90(y ~ sp, generic = list(E = list(incidence = Z[dat$sp != : No specification of initial variances.
+    ## No specification of initial variances.
     ##      Using default value of 1 for all variance components.
     ##      See ?breedR.getOption.
-
-    ## Warning: closing unused connection 12 (<-localhost:11256)
-
-    ## Warning: closing unused connection 11 (<-localhost:11256)
-
-    ## Warning: closing unused connection 10 (<-localhost:11256)
-
-    ## Warning: closing unused connection 9 (<-localhost:11256)
-
-    ## Warning: closing unused connection 8 (<-localhost:11256)
-
-    ## Warning: closing unused connection 7 (<-localhost:11256)
-
-    ## Warning: closing unused connection 6 (<-localhost:11256)
-
-    ## Warning: closing unused connection 5 (<-localhost:11256)
 
 ``` r
 summary(res3)
@@ -410,6 +424,9 @@ summary(res3)
     ##    Data: dat[dat$sp != "EJ", ] 
     ##   AIC  BIC logLik
     ##  5066 5076  -2531
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances   S.E.

@@ -110,7 +110,13 @@ res <- remlf90(y ~ 1,
                dat = transform(dat,
                                male   = factor(male),
                                female = factor(female)))
+```
 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+
+``` r
 ## Here, the effects 'female' and 'male' are both estimating GCA/2
 ## therefore, their variances are Var(GCA)/4 = sigma_g/4
 ## So, a point estimator for sigma_g would be:
@@ -150,6 +156,9 @@ summary(res)
     ##    AIC   BIC logLik
     ##  17152 17177  -8572
     ## 
+    ## Parameters of special components:
+    ## 
+    ## 
     ## Variance components:
     ##          Estimated variances    S.E.
     ## male                  1.0514 0.46682
@@ -175,7 +184,13 @@ res.add <- remlf90(y ~ 1,
                                   pedigree = dat[, c('Id', 'male', 'female')],
                                   id       = 'Id'),
                    dat = dat)
+```
 
+    ## No specification of initial variances.
+    ##      Using default value of 1 for all variance components.
+    ##      See ?breedR.getOption.
+
+``` r
 # Check fit
 qplot(dat$eta, fitted(res.add)) + geom_abline(int=0, sl=1)
 ```
@@ -205,6 +220,9 @@ summary(res)
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
     ##    AIC   BIC logLik
     ##  17152 17177  -8572
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances    S.E.

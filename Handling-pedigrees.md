@@ -55,8 +55,8 @@ Building pedigrees
 ped.fix <- build_pedigree(1:3, data = ped.nightmare)
 ```
 
-    ## Warning in build_pedigree(1:3, data = ped.nightmare): The pedigree has
-    ## been recoded. Check attr(ped, 'map').
+    ## Warning in build_pedigree(1:3, data = ped.nightmare): The pedigree has been
+    ## recoded. Check attr(ped, 'map').
 
 ``` r
 check_pedigree(ped.fix)
@@ -115,8 +115,8 @@ res.raw <- remlf90(fixed   = y ~ 1,
                    data    = test.dat)
 ```
 
-    ## Warning in build_pedigree(1:3, data = genetic$pedigree): The pedigree has
-    ## been recoded. Check attr(ped, 'map').
+    ## Warning in build_pedigree(1:3, data = ped.df): The pedigree has been
+    ## recoded. Check attr(ped, 'map').
 
 ``` r
 ## pedigree has been recoded!
@@ -139,7 +139,7 @@ Recovering Breeding Values in the original coding
 ## Predicted Breeding Valuess of the observed individuals
 ## Left-multiplying the vector of BLUP by the incidence matrix
 ## gives the BLUP of the observations in the right order.
-Za <- model.matrix(res.raw)$random$genetic  # incidence matrix
+Za <- model.matrix(res.raw)$genetic  # incidence matrix
 gen.blup <- with(ranef(res.raw),
                  cbind(value=genetic,
                        's.e.'=attr(genetic, 'se')))

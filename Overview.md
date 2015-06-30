@@ -5,6 +5,7 @@
 -   Additive Genetic Effect
 -   Spatial autocorrelation
 -   Competition
+-   Generic component
 -   Prediction
 -   Some more features
 
@@ -158,14 +159,14 @@ res <- remlf90(fixed  = phe_X ~ 1,
                data   = globulus)
 ```
 
-    ## Warning in remlf90(fixed = phe_X ~ 1, random = ~gg, data = globulus): No specification of initial variances.
+    ## No specification of initial variances.
     ##      Using default value of 1 for all variance components.
     ##      See ?breedR.getOption.
 
 Initial variances specification
 -------------------------------
 
-To avoid the warning, initial values for *all* the variance components must be made explicit using the argument `var.ini`:
+To avoid the notification, initial values for *all* the variance components must be made explicit using the argument `var.ini`:
 
 ``` r
 res <- remlf90(fixed = phe_X ~ 1,
@@ -187,6 +188,9 @@ summary(res)
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances   S.E.
@@ -275,7 +279,7 @@ Hierarchical and Factorial models
 
 Nested factors
 
-|  mum| gg  |
+|   gg| mum |
 |----:|:----|
 |    A| 1   |
 |    A| 2   |
@@ -284,7 +288,7 @@ Nested factors
 
 Crossed factors
 
-|  mum| gg  |
+|   gg| mum |
 |----:|:----|
 |    A| 1   |
 |    A| 2   |
@@ -365,6 +369,9 @@ summary(res)
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
     ## 
+    ## Parameters of special components:
+    ## 
+    ## 
     ## Variance components:
     ##          Estimated variances   S.E.
     ## gg                     2.857 1.3584
@@ -382,6 +389,9 @@ summary(res.h)
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##             Estimated variances   S.E.
@@ -408,6 +418,9 @@ summary(res.f)
     ##    Data: globulus.f 
     ##   AIC  BIC logLik
     ##  5752 5772  -2872
+    ## 
+    ## Parameters of special components:
+    ## 
     ## 
     ## Variance components:
     ##          Estimated variances   S.E.
@@ -496,6 +509,9 @@ summary(res.animal)
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
     ## 
+    ## Parameters of special components:
+    ## 
+    ## 
     ## Variance components:
     ##          Estimated variances  S.E.
     ## gg                     2.356 1.249
@@ -517,7 +533,7 @@ Extracting Predicted Breeding Values
 # for the full pedigree first, and for the observed individuals
 # by matrix multiplication with the incidence matrix
 PBV.full <- ranef(res.animal)$genetic
-PBV <- model.matrix(res.animal)$random$genetic %*% PBV.full
+PBV <- model.matrix(res.animal)$genetic %*% PBV.full
 
 # Predicted genetic values vs.
 # phenotype.
@@ -678,6 +694,9 @@ summary(res.blk)
     ##   AIC  BIC logLik
     ##  5734 5753  -2863
     ## 
+    ## Parameters of special components:
+    ## spatial: n.blocks: 15
+    ## 
     ## Variance components:
     ##          Estimated variances  S.E.
     ## gg                     2.385 1.274
@@ -832,6 +851,9 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
     ##   AIC     BIC logLik
     ##  5685 unknown  -2838
     ## 
+    ## Parameters of special components:
+    ## spatial: n.knots: 12 12
+    ## 
     ## Variance components:
     ##          Estimated variances
     ## gg                     2.568
@@ -847,6 +869,9 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
     ##    Data: globulus 
     ##   AIC     BIC logLik
     ##  5681 unknown  -2836
+    ## 
+    ## Parameters of special components:
+    ## spatial: n.knots: 15 15
     ## 
     ## Variance components:
     ##          Estimated variances
@@ -909,6 +934,9 @@ summary(res.ar.grid)
     ##    Data: data 
     ##   AIC  BIC logLik
     ##  5603 5617  -2798
+    ## 
+    ## Parameters of special components:
+    ## spatial: rho: 0.8666667 0.7833333
     ## 
     ## Variance components:
     ##          Estimated variances  S.E.
@@ -1028,7 +1056,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 100.125   0.235 100.345
+    ##  93.966   0.195  94.171
 
 True vs. estimated parameters
 -----------------------------
@@ -1063,14 +1091,14 @@ Competition \#1 | True vs. predicted components
 ## compute the predicted effects for the observations
 ## by matrix multiplication of the incidence matrix and the BLUPs
 pred <- list()
-Zd <- model.matrix(res.comp)$random$'genetic-direct'
-pred$direct <- Zd %*% ranef(res.comp)$'genetic-direct'
+Zd <- model.matrix(res.comp)$'genetic_direct'
+pred$direct <- Zd %*% ranef(res.comp)$'genetic_direct'
 
 ## Watch out! for the competition effects you need to use the incidence
 ## matrix of the direct genetic effect, to get their own value.
 ## Otherwise, you get the predicted effect of the neighbours on each individual.
-pred$comp <- Zd %*% ranef(res.comp)$'genetic-competition'
-pred$pec  <- Zd %*% ranef(res.comp)$pec
+pred$comp <- Zd %*% ranef(res.comp)$'genetic_competition'
+pred$pec  <- as.vector(model.matrix(res.comp)$pec %*% ranef(res.comp)$pec)
 
 comp.pred <-
   rbind(
@@ -1108,6 +1136,63 @@ variogram(res.comp)
 ```
 
 ![](Overview_files/figure-markdown_github/competition-exercise-2-1.png) ![](Overview_files/figure-markdown_github/competition-exercise-2-2.png)
+
+Generic component
+=================
+
+This additional component allows to introduce a random effect \(\psi\) with **arbitrary** incidence and covariance matrices \(Z\) and \(\Sigma\):
+
+\[
+\begin{aligned}
+y  =    & \mu + X \beta + Z \psi + \varepsilon \\
+\psi  \sim & N(0, \sigma_\psi^2 \Sigma_\psi) \\
+\varepsilon \sim & N(0, \sigma_\varepsilon^2)
+\end{aligned}
+\]
+
+``` r
+## Fit a blocks effect using generic
+inc.mat <- model.matrix(~ 0 + bl, globulus)
+cov.mat <- diag(nlevels(globulus$bl))
+res.blg <- remlf90(fixed  = phe_X ~ gg,
+                   generic = list(block = list(inc.mat,
+                                               cov.mat)),
+                   data   = globulus)
+```
+
+``` r
+summary(res.blg)
+```
+
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ##    Data: globulus 
+    ##   AIC  BIC logLik
+    ##  5691 5701  -2844
+    ## 
+    ## Parameters of special components:
+    ## 
+    ## 
+    ## Variance components:
+    ##          Estimated variances   S.E.
+    ## block                  2.592 1.0640
+    ## Residual              15.208 0.6824
+    ## 
+    ## Fixed effects:
+    ##        value   s.e.
+    ## gg.1  13.534 0.6222
+    ## gg.2  14.030 0.8464
+    ## gg.3  16.106 0.5513
+    ## gg.4  11.854 0.6824
+    ## gg.5  15.883 0.5862
+    ## gg.6  10.220 1.3040
+    ## gg.7  13.995 1.0893
+    ## gg.8  15.728 0.5409
+    ## gg.9  16.478 0.5969
+    ## gg.10 12.843 1.1225
+    ## gg.11 16.744 0.6151
+    ## gg.12 17.002 0.8464
+    ## gg.13 16.297 1.0893
+    ## gg.14 14.429 0.4730
 
 Prediction
 ==========
@@ -1158,13 +1243,13 @@ Cross-validation \#1 | Include prediction with full data
 --------------------------------------------------------
 
 ``` r
-pred.BV.mat <- with(ranef(res.comp), cbind(`genetic-direct`,
-                                           `genetic-competition`))
+pred.BV.mat <- with(ranef(res.comp), cbind(`genetic_direct`,
+                                           `genetic_competition`))
 
 pred.genetic.loo <-
   Zd[rm.idx, ] %*% with(ranef(res.comp),
-                        cbind(`genetic-direct`,
-                              `genetic-competition`))
+                        cbind(`genetic_direct`,
+                              `genetic_competition`))
 valid.pred$Pred.full <- c(Zd[rm.idx, ] %*% pred.BV.mat,
                           fitted(res.comp)[rm.idx])
 
@@ -1191,12 +1276,12 @@ dat.cv[rm.idx, 'phenotype'] <- NA
 
 |          |  Fully.estimated|  CV.estimated|
 |----------|----------------:|-------------:|
-| direct   |             2.50|          2.70|
-| compet.  |             1.03|          0.87|
+| direct   |             2.50|          2.69|
+| compet.  |             1.03|          0.86|
 | correl.  |            -0.76|         -0.80|
 | spatial  |             1.24|          1.03|
 | pec      |             0.20|          0.51|
-| residual |             0.17|          0.13|
+| residual |             0.17|          0.14|
 
 Cross-validation \#3 | MSE of Prediction
 ----------------------------------------
@@ -1291,16 +1376,16 @@ breedR.getOption()
     ## [1] "/tmp/ssh-auth-sock-facu"
     ## 
     ## $remote.host
-    ## [1] "your.computing.server"
+    ## [1] "eldorado"
     ## 
     ## $remote.user
-    ## [1] "yourusername"
+    ## [1] "fmunoz"
     ## 
     ## $remote.port
     ## [1] 22
     ## 
     ## $remote.bin
-    ## [1] "path_to/breedR/bin/linux"
+    ## [1] "/home/fmunoz/R/x86_64-unknown-linux-gnu-library/3.0/breedR/bin/linux"
     ## 
     ## $ssh.options
     ## [1] "-x -o BatchMode=yes -o TCPKeepAlive=yes -e none"

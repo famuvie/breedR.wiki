@@ -8,6 +8,8 @@ We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#A
 
 Questions? see the [FAQ](wiki/FAQ)
 
+[Installation problems](Installation-problems)?
+
 ### Getting started
 
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses

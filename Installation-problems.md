@@ -2,6 +2,9 @@
 
 - [`install_github` gives error: `couldn't connect to host`](#proxy)
 
+- [I don't have permissions to install packages on my computer](#permissions)
+
+
 
 ### <a name='proxy'></a> `install_github` gives error `couldn't connect to host`
 
@@ -22,9 +25,7 @@ install_github('breedR', 'famuvie')
 
 
 
-
-
-- [I don't have permissions to install packages on my computer](#permissions)
+### <a name='permissions'></a> I don't have permissions to install packages on my computer
 
 - You can install packages wherever you have permission using the `lib` argument of
 `install.packages`
@@ -43,7 +44,7 @@ download.file('https://github.com/famuvie/breedR/archive/master.zip'
                ,fn)
 unzip(fn, exdir = dest.dir)
 
-## Install dependencies (and their subsequent deps)
+## Install dependencies (and their subsequent deps) in the selected destination
 pkg.nms <- c("assertthat", "BH", "bitops", "caTools", "colorspace", "crayon", 
 "DBI", "dichromat", "digest", "doParallel", "dplyr", "evaluate", 
 "fields", "foreach", "formatR", "GGally", "ggplot2", "gtable", 
@@ -54,7 +55,7 @@ pkg.nms <- c("assertthat", "BH", "bitops", "caTools", "colorspace", "crayon",
 "RcppEigen", "reshape", "reshape2", "rmarkdown", "scales", "sp", 
 "spam", "stringi", "stringr", "testthat", "tidyr", "yaml")
 
-install.packages(pkg.nms)
+install.packages(pkg.nms, lib = dest.dir)
 
 ## Install from source in the selected destination
 install.packages(file.path(dest.dir, 'breedR-master'),

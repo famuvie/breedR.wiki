@@ -4,6 +4,7 @@
 
 - [How to install `breedR` manually](#manual-install)
 
+- [Reported S.E. of variance component are different than those from `lme4`](#lme4SE)
 
 
 ### <a name='manual-install'></a> How to install `breedR` manually
@@ -39,4 +40,28 @@ install.packages(file.path(dest.dir, 'breedR-master'),
 ```
 
 
-[proxy]: http://example.com/"Title"
+
+### <a name='lme4SE'></a> S.E. of variance component are different than those from `lme4`
+
+- The standard deviations given by `lme4::lmer()` **are not** the standard
+errors of the variance estimates, but simply their square root.
+
+- The authors of `lme4` have **chosen** not to report standard errors for variance
+estimates, since they are often rough and misleading approximations. Literally
+([Bates 2010, p. 19](#bates10)):
+
+        In most cases summarizing the precision of a variance component estimate by
+        giving an approximate standard error is woefully inadequate.
+
+- Instead, they provide alternative and more reliable methods for assessing the
+variability of the parameter estimates ([Bates 2010, Section 1.5](#bates10))
+
+- Lacking this functionality, `breedR::remlf90()` with `method = 'ai'` yields
+the standard errors estimated from the average-information matrix. Take these
+results with care.
+
+
+## References
+
+- <a name='bates10'></a> **Bates, Douglas M (2010)**. lme4: Mixed-effects modeling
+with R. [Chapter drafts](http://lme4.r-forge.r-project.org/lMMwR/lrgprt.pdf).

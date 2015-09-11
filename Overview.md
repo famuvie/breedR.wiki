@@ -931,7 +931,7 @@ summary(res.ar.grid)
 ```
 
     ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
-    ##    Data: data 
+    ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5603 5617  -2798
     ## 
@@ -1056,7 +1056,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ##  93.966   0.195  94.171
+    ## 128.684   0.500 129.202
 
 True vs. estimated parameters
 -----------------------------

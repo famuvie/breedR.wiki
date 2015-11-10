@@ -47,7 +47,7 @@ dir.create(dest.dir)
 
 - If your current `R` version is a bit old and you have reasons to not upgrade
 or simply because you don't want to install the many dependencies of `devtools`
-you may prefere to install `breedR` without resorting to `devtools`
+you may prefer to install `breedR` without resorting to `devtools`
 
 - `devtools` is not required at all to use `breedR`. Is only a convenient way of
 installing `breedR` and its dependencies.

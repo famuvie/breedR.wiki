@@ -16,8 +16,14 @@ For details on specific matters, check the following
 
 ### breedR Guides
 
+More detailed tutorials on specific issues.
+
 - [Handling Pedigrees](Handling-pedigrees) ([pdf](Handling-pedigrees.pdf))
 
 - [General and Specific Combining Abilities (GCA, SCA) in factorial models](General-and-Specific-Combining-Abilities) ([pdf](General-and-Specific-Combining-Abilities.pdf))
 
 - [Additive-Genetic Models in Mixed Populations](Additive-Genetic-Models-in-Mixed-Populations) ([pdf](Additive-Genetic-Models-in-Mixed-Populations.pdf))
+
+- [Missing values](Missing-values) ([pdf](Missing-values.pdf))
+
+- [Computing heritability](Heritability) ([pdf](Heritability.pdf))

@@ -1,8 +1,8 @@
--   What is a *pedigree*
--   Checking pedigrees
--   Building pedigrees
--   Using a pedigree in an additive genetic effect
--   Recovering Breeding Values in the original coding
+-   [What is a *pedigree*](#what-is-a-pedigree)
+-   [Checking pedigrees](#checking-pedigrees)
+-   [Building pedigrees](#building-pedigrees)
+-   [Using a pedigree in an additive genetic effect](#using-a-pedigree-in-an-additive-genetic-effect)
+-   [Recovering Breeding Values in the original coding](#recovering-breeding-values-in-the-original-coding)
 
 What is a *pedigree*
 --------------------

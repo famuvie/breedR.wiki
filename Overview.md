@@ -1,13 +1,13 @@
--   Intro
--   Functionality
--   Inference
--   Linear Mixed Models with unstructured random effects
--   Additive Genetic Effect
--   Spatial autocorrelation
--   Competition
--   Generic component
--   Prediction
--   Some more features
+-   [Intro](#intro)
+-   [Functionality](#functionality)
+-   [Inference](#inference)
+-   [Linear Mixed Models with unstructured random effects](#linear-mixed-models-with-unstructured-random-effects)
+-   [Additive Genetic Effect](#additive-genetic-effect)
+-   [Spatial autocorrelation](#spatial-autocorrelation)
+-   [Competition](#competition)
+-   [Generic component](#generic-component)
+-   [Prediction](#prediction)
+-   [Some more features](#some-more-features)
 
 Intro
 =====
@@ -27,10 +27,10 @@ What is **breedR**
 Installation
 ------------
 
--   Project web page [<http://famuvie.github.io/breedR/>](http://famuvie.github.io/breedR/)
+-   Project web page <http://famuvie.github.io/breedR/>
     -   download `.zip` or `.tar.gz` source files
     -   `install.packages('famuvie-breedR-*', type = 'source', repos = NULL)`
--   GitHub dev-site [<https://github.com/famuvie/breedR>](https://github.com/famuvie/breedR)
+-   GitHub dev-site <https://github.com/famuvie/breedR>
     -   `if( !require(devtools) ) install.packages('devtools')`
     -   `devtools::install_github('famuvie/breedR')`
 -   [CRAN](http://cran.r-project.org/) not there yet... but soon
@@ -45,7 +45,7 @@ Where to find help
     -   Vignettes (none yet)
 -   [Wiki pages](https://github.com/famuvie/breedR/wiki)
     -   Guides, tutorials, FAQ
--   Mailing list [<http://groups.google.com/group/breedr>](http://groups.google.com/group/breedr)
+-   Mailing list <http://groups.google.com/group/breedr>
     -   Questions and debates about usage and interface
 -   [Issues page](https://github.com/famuvie/breedR/issues)
     -   Bug reports
@@ -108,28 +108,16 @@ Linear Mixed Models with unstructured random effects
 Example dataset
 ---------------
 
-|  self|  dad|  mum| gen | gg  | bl  |  phe\_X|    x|    y|
-|-----:|----:|----:|:----|:----|:----|-------:|----:|----:|
-|    69|    0|   64| 1   | 14  | 13  |  15.756|    0|    0|
-|    70|    0|   41| 1   | 4   | 13  |  11.141|    3|    0|
-|    71|    0|   56| 1   | 14  | 13  |  19.258|    6|    0|
-|    72|    0|   55| 1   | 14  | 13  |   4.775|    9|    0|
-|    73|    0|   22| 1   | 8   | 13  |  19.099|   12|    0|
-|    74|    0|   50| 1   | 14  | 13  |  19.258|   15|    0|
+|  self|  dad|  mum| gen | gg  | bl  |  phe\_X|    x|    y| fam |
+|-----:|----:|----:|:----|:----|:----|-------:|----:|----:|:----|
+|    69|    0|   64| 1   | 14  | 13  |  15.756|    0|    0| 64  |
+|    70|    0|   41| 1   | 4   | 13  |  11.141|    3|    0| 41  |
+|    71|    0|   56| 1   | 14  | 13  |  19.258|    6|    0| 56  |
+|    72|    0|   55| 1   | 14  | 13  |   4.775|    9|    0| 55  |
+|    73|    0|   22| 1   | 8   | 13  |  19.099|   12|    0| 22  |
+|    74|    0|   50| 1   | 14  | 13  |  19.258|   15|    0| 50  |
 
-    ## Eucalyptus Globulus dataset
-    ## Thanks to Eduardo Cappa and Pablo Pathauer
-    ## Variables:
-    ## self = id of the tree
-    ## dad  = id of sire or 0 if unknown
-    ## mum  = id of dam or 0 if unknown
-    ## gen  = generation (there is only 1)
-    ## gg   = genetic group
-    ## bl   = block
-    ## phe_X= observed phenotype
-    ## x, y = coordinates (in m)
-
-    ## 'data.frame':    1021 obs. of  9 variables:
+    ## 'data.frame':    1021 obs. of  10 variables:
     ##  $ self : int  69 70 71 72 73 74 75 76 77 78 ...
     ##  $ dad  : int  0 0 0 0 0 0 0 0 0 4 ...
     ##  $ mum  : int  64 41 56 55 22 50 67 59 49 8 ...
@@ -139,6 +127,7 @@ Example dataset
     ##  $ phe_X: num  15.76 11.14 19.26 4.78 19.1 ...
     ##  $ x    : int  0 3 6 9 12 15 18 21 24 27 ...
     ##  $ y    : int  0 0 0 0 0 0 0 0 0 0 ...
+    ##  $ fam  : Factor w/ 63 levels "6","7","8","9",..: 59 36 51 50 17 45 62 54 44 3 ...
 
 A simple Provenance Test
 ------------------------
@@ -184,7 +173,7 @@ Exploring the results
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
@@ -364,7 +353,7 @@ Hierarchical and Factorial models \#2 | Hierarchical model
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
@@ -385,7 +374,7 @@ summary(res)
 summary(res.h)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
@@ -414,7 +403,7 @@ Hierarchical and Factorial models \#3 | Factorial model
 summary(res.f)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus.f 
     ##   AIC  BIC logLik
     ##  5752 5772  -2872
@@ -504,7 +493,7 @@ Animal model: results
 summary(res.animal)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
@@ -518,12 +507,16 @@ summary(res.animal)
     ## genetic                3.632 1.649
     ## Residual              14.271 1.561
     ## 
+    ##              Estimate    S.E.
+    ## Heritability   0.1795 0.08253
+    ## 
     ## Fixed effects:
     ##            value s.e.
     ## Intercept 14.797 0.47
 
 -   `gg` explains almost the same amount of phenotypic variability
 -   The (additive) `genetic` effect explains **part** of the formerly residual variance
+-   The heritability is computed automatically as \(h^2 = \frac{\sigma_a^2}{\sigma_a^2 + \sigma^2}\)
 
 Extracting Predicted Breeding Values
 ------------------------------------
@@ -689,7 +682,7 @@ Animal-spatial model: results
 summary(res.blk)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5734 5753  -2863
@@ -703,6 +696,9 @@ summary(res.blk)
     ## genetic                5.275 1.836
     ## spatial                2.650 1.081
     ## Residual              10.279 1.601
+    ## 
+    ##              Estimate    S.E.
+    ## Heritability   0.2556 0.08989
     ## 
     ## Fixed effects:
     ##            value   s.e.
@@ -846,7 +842,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
                       data = globulus, method = 'em')
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.78 
+    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
     ##    Data: globulus 
     ##   AIC     BIC logLik
     ##  5685 unknown  -2838
@@ -865,7 +861,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
     ##            value   s.e.
     ## Intercept 14.479 0.9163
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.78 
+    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
     ##    Data: globulus 
     ##   AIC     BIC logLik
     ##  5681 unknown  -2836
@@ -898,19 +894,19 @@ qplot(rho_r, rho_c,
 
 |  rho\_r|  rho\_c|     loglik|
 |-------:|-------:|----------:|
-|    -0.8|    -0.8|  -2925.664|
-|    -0.2|    -0.8|  -2925.665|
-|     0.2|    -0.8|  -2925.656|
+|    -0.8|    -0.8|  -2925.646|
+|    -0.2|    -0.8|  -2925.646|
+|     0.2|    -0.8|  -2925.646|
 |     0.8|    -0.8|  -2925.636|
-|    -0.8|    -0.2|  -2925.661|
-|    -0.2|    -0.2|  -2925.655|
+|    -0.8|    -0.2|  -2925.647|
+|    -0.2|    -0.2|  -2925.645|
 |     0.2|    -0.2|  -2925.023|
 |     0.8|    -0.2|  -2876.893|
-|    -0.8|     0.2|  -2925.656|
-|    -0.2|     0.2|  -2925.647|
-|     0.2|     0.2|  -2871.693|
+|    -0.8|     0.2|  -2925.646|
+|    -0.2|     0.2|  -2925.645|
+|     0.2|     0.2|  -2871.691|
 |     0.8|     0.2|  -2849.814|
-|    -0.8|     0.8|  -2925.646|
+|    -0.8|     0.8|  -2925.645|
 |    -0.2|     0.8|  -2890.606|
 |     0.2|     0.8|  -2860.981|
 |     0.8|     0.8|  -2828.017|
@@ -930,7 +926,7 @@ res.ar.grid  <- remlf90(fixed  = phe_X ~ gg,
 summary(res.ar.grid)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5603 5617  -2798
@@ -943,6 +939,9 @@ summary(res.ar.grid)
     ## genetic                5.090 1.715
     ## spatial                4.984 1.053
     ## Residual               7.583 1.499
+    ## 
+    ##              Estimate    S.E.
+    ## Heritability   0.2878 0.09383
     ## 
     ## Fixed effects:
     ##        value   s.e.
@@ -1056,7 +1055,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 128.684   0.500 129.202
+    ## 104.100   0.208 104.284
 
 True vs. estimated parameters
 -----------------------------
@@ -1164,7 +1163,7 @@ res.blg <- remlf90(fixed  = phe_X ~ gg,
 summary(res.blg)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5691 5701  -2844
@@ -1175,7 +1174,7 @@ summary(res.blg)
     ## Variance components:
     ##          Estimated variances   S.E.
     ## block                  2.592 1.0640
-    ## Residual              15.208 0.6824
+    ## Residual              15.208 0.6825
     ## 
     ## Fixed effects:
     ##        value   s.e.
@@ -1183,15 +1182,15 @@ summary(res.blg)
     ## gg.2  14.030 0.8464
     ## gg.3  16.106 0.5513
     ## gg.4  11.854 0.6824
-    ## gg.5  15.883 0.5862
-    ## gg.6  10.220 1.3040
-    ## gg.7  13.995 1.0893
-    ## gg.8  15.728 0.5409
+    ## gg.5  15.883 0.5863
+    ## gg.6  10.220 1.3041
+    ## gg.7  13.995 1.0894
+    ## gg.8  15.728 0.5410
     ## gg.9  16.478 0.5969
     ## gg.10 12.843 1.1225
     ## gg.11 16.744 0.6151
     ## gg.12 17.002 0.8464
-    ## gg.13 16.297 1.0893
+    ## gg.13 16.297 1.0894
     ## gg.14 14.429 0.4730
 
 Prediction
@@ -1352,7 +1351,7 @@ breedR.getOption()
     ## [1] -0.8 -0.2  0.2  0.8
     ## 
     ## $breedR.bin
-    ## [1] "/home/facu/Work/Proyectos/2013.T4F/src/breedR/inst/bin/linux"
+    ## [1] "/home/facu/Work/Proyectos/2013.T4F/bin/PROGSF90/linux/32bit"
     ## 
     ## $splines.nok
     ## determine.n.knots

@@ -1,6 +1,6 @@
--   Method 1: using unstructured random effects
--   Method 2: using the implicit pedigree
--   Final remarks
+-   [Method 1: using unstructured random effects](#method-1-using-unstructured-random-effects)
+-   [Method 2: using the implicit pedigree](#method-2-using-the-implicit-pedigree)
+-   [Final remarks](#final-remarks)
 
 In a factorial design (either complete or not) the *General Combining Ability* (GCA) of a parent is its **Breeding Value**, while the *Specific Combinig Ability* (SCA) of a mating is the additional genetic value due to the **interaction** between those particular genotypes.
 
@@ -151,7 +151,7 @@ qplot(SCA, ranef(res)$SCA) + geom_abline(int=0, sl=1)
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
     ##    AIC   BIC logLik
     ##  17152 17177  -8572
@@ -164,7 +164,7 @@ summary(res)
     ## male                  1.0514 0.46682
     ## female                1.7013 0.86324
     ## SCA                   0.9908 0.17669
-    ## Residual              3.9535 0.08952
+    ## Residual              3.9535 0.08953
     ## 
     ## Fixed effects:
     ##           value   s.e.
@@ -216,7 +216,7 @@ qplot(SCA, ranef(res.add)$SCA) + geom_abline(int=0, sl=1)
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
     ##    AIC   BIC logLik
     ##  17152 17177  -8572
@@ -229,7 +229,7 @@ summary(res)
     ## male                  1.0514 0.46682
     ## female                1.7013 0.86324
     ## SCA                   0.9908 0.17669
-    ## Residual              3.9535 0.08952
+    ## Residual              3.9535 0.08953
     ## 
     ## Fixed effects:
     ##           value   s.e.

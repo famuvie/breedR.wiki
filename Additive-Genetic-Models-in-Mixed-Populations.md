@@ -1,6 +1,6 @@
--   Method 1: Hybrids as an independent population
--   Method 2: GCA/SCA model for hybrids
--   Method 3: grid search
+-   [Method 1: Hybrids as an independent population](#method-1-hybrids-as-an-independent-population)
+-   [Method 2: GCA/SCA model for hybrids](#method-2-gcasca-model-for-hybrids)
+-   [Method 3: grid search](#method-3-grid-search)
 
 Full diallel trial with founders from two different base populations E and J
 
@@ -157,7 +157,7 @@ res1 <- remlf90(y ~ sp,
 summary(res1)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: dat 
     ##    AIC   BIC logLik
     ##  10067 10091  -5029
@@ -234,7 +234,7 @@ res2 <- remlf90(y ~ sp,
 summary(res2)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: transform(dat) 
     ##    AIC   BIC logLik
     ##  10137 10172  -5062
@@ -420,7 +420,7 @@ res3 <- remlf90(y ~ sp,
 summary(res3)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.110 
+    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: dat[dat$sp != "EJ", ] 
     ##   AIC  BIC logLik
     ##  5066 5076  -2531

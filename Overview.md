@@ -28,21 +28,20 @@ Installation
 ------------
 
 -   Project web page <http://famuvie.github.io/breedR/>
-    -   download `.zip` or `.tar.gz` source files
-    -   `install.packages('famuvie-breedR-*', type = 'source', repos = NULL)`
+    -   Set up this URL as a package repository in `.Rprofile` (detailed instructions on the web)
+    -   `install.packages('breedR')`
+    -   Not possible to use `CRAN` due to closed-source [`BLUPF90`](http://nce.ads.uga.edu/wiki/doku.php) programs
 -   GitHub dev-site <https://github.com/famuvie/breedR>
     -   `if( !require(devtools) ) install.packages('devtools')`
     -   `devtools::install_github('famuvie/breedR')`
--   [CRAN](http://cran.r-project.org/) not there yet... but soon
-    -   `install.packages('breedR')`
 
 Where to find help
 ------------------
 
 -   Package's help: `help(package = breedR)`
-    -   Help pages
+    -   Help pages `?remlf90`
     -   Code demos `demo(topic, package = 'breedR')` (omit `topic` for a list)
-    -   Vignettes (none yet)
+    -   Vignettes `vignette(package = 'breedR')` (pkg and wiki)
 -   [Wiki pages](https://github.com/famuvie/breedR/wiki)
     -   Guides, tutorials, FAQ
 -   Mailing list <http://groups.google.com/group/breedr>
@@ -63,7 +62,7 @@ License
     -   we encourage to!
     -   please consider contributing your improvements
     -   you can **distribute** your modified version under the GPL
--   However, **breedR** makes (intensive) use of the [`BLUPF90`](http://nce.ads.uga.edu/wiki/doku.php) suite of Fortran programs, which **are not free**
+-   However, **breedR** makes (intensive) use of the [`BLUPF90`](http://nce.ads.uga.edu/wiki/doku.php) suite of Fortran programs, which are for *free* but not **free** (remember CRAN?)
 
 Roadmap | Future developments
 -----------------------------
@@ -284,7 +283,10 @@ Crossed factors
 |    B| 1   |
 |    B| 2   |
 
--   Otherwise, in both cases we specify the same thing
+Model specification
+-------------------
+
+-   Otherwise, in both cases we specify the model in the same way:
 
 ``` r
 random = ~ gg + factor(mum)  # note that mum is numeric
@@ -459,7 +461,7 @@ What is an additive genetic effect
 Specifying a *pedigree*
 -----------------------
 
--   A 3-column`data.frame` or `matrix` with the codes for each individual and its parents
+-   A 3-column `data.frame` or `matrix` with the codes for each individual and its parents
 
 -   A **family** effect is easily translated into a pedigree:
     -   use the **family code** as the identification of a fictitious **mother**
@@ -489,6 +491,12 @@ res.animal <- remlf90(fixed  = phe_X ~ 1,
 Animal model: results
 ---------------------
 
+-   `gg` explains almost the same amount of phenotypic variability
+
+-   The (additive) `genetic` effect explains **part** of the formerly residual variance
+
+-   The **heritability** is computed automatically as \[h^2 = \frac{\sigma_a^2}{\sigma_a^2 + \sigma_{gg}^2+ \sigma^2}\]
+
 ``` r
 summary(res.animal)
 ```
@@ -513,10 +521,6 @@ summary(res.animal)
     ## Fixed effects:
     ##            value s.e.
     ## Intercept 14.797 0.47
-
--   `gg` explains almost the same amount of phenotypic variability
--   The (additive) `genetic` effect explains **part** of the formerly residual variance
--   The heritability is computed automatically as \(h^2 = \frac{\sigma_a^2}{\sigma_a^2 + \sigma^2}\)
 
 Extracting Predicted Breeding Values
 ------------------------------------
@@ -704,7 +708,7 @@ summary(res.blk)
     ##            value   s.e.
     ## Intercept 14.762 0.6342
 
--   Now the additive-genetic variance increased! (\(3.6\) before)
+-   Now the additive-genetic variance and the heritability have increased! (\(3.6\) and \(0.18\) before)
 
 Variogram of residuals
 ----------------------
@@ -842,6 +846,10 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
                       data = globulus, method = 'em')
 ```
 
+``` r
+summary(res.spl)
+```
+
     ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
     ##    Data: globulus 
     ##   AIC     BIC logLik
@@ -860,6 +868,10 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
     ## Fixed effects:
     ##            value   s.e.
     ## Intercept 14.479 0.9163
+
+``` r
+summary(res.spl99)
+```
 
     ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
     ##    Data: globulus 
@@ -915,6 +927,8 @@ Spatial \#3 | Refine grid
 -------------------------
 
 ``` r
+rho.grid <- expand.grid(rho_r = seq(.7, .95, length = 4),
+                        rho_c = seq(.7, .95, length = 4))
 res.ar.grid  <- remlf90(fixed  = phe_X ~ gg,
                         genetic = list(model = 'add_animal', 
                                        pedigree = globulus[,1:3],
@@ -1055,7 +1069,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 104.100   0.208 104.284
+    ## 106.632   0.248 106.854
 
 True vs. estimated parameters
 -----------------------------
@@ -1095,10 +1109,16 @@ pred$direct <- Zd %*% ranef(res.comp)$'genetic_direct'
 
 ## Watch out! for the competition effects you need to use the incidence
 ## matrix of the direct genetic effect, to get their own value.
-## Otherwise, you get the predicted effect of the neighbours on each individual.
+## Otherwise, you get the predicted effect of the neighbours on each
+## individual.
 pred$comp <- Zd %*% ranef(res.comp)$'genetic_competition'
-pred$pec  <- as.vector(model.matrix(res.comp)$pec %*% ranef(res.comp)$pec)
+pred$pec  <- model.matrix(res.comp)$pec %*% ranef(res.comp)$pec
+```
 
+Competition \#1 | True vs. predicted components
+-----------------------------------------------
+
+``` r
 comp.pred <-
   rbind(
     data.frame(
@@ -1112,7 +1132,7 @@ comp.pred <-
     data.frame(
       Component = 'pec',
       True      = dat$pec,
-      Predicted = pred$pec))
+      Predicted = as.vector(pred$pec)))
 
 ggplot(comp.pred,
        aes(True, Predicted)) +
@@ -1122,7 +1142,7 @@ ggplot(comp.pred,
   facet_grid(~ Component)
 ```
 
-![](Overview_files/figure-markdown_github/competition-exercise-1-1.png)
+![](Overview_files/figure-markdown_github/competition-exercise-1bis-1.png)
 
 The predition of the Permanent Environmental Competition effect is not precisely great...
 
@@ -1139,6 +1159,9 @@ variogram(res.comp)
 Generic component
 =================
 
+The Generic model
+-----------------
+
 This additional component allows to introduce a random effect \(\psi\) with **arbitrary** incidence and covariance matrices \(Z\) and \(\Sigma\):
 
 \[
@@ -1148,6 +1171,9 @@ y  =    & \mu + X \beta + Z \psi + \varepsilon \\
 \varepsilon \sim & N(0, \sigma_\varepsilon^2)
 \end{aligned}
 \]
+
+Implementation of the generic component
+---------------------------------------
 
 ``` r
 ## Fit a blocks effect using generic
@@ -1159,9 +1185,8 @@ res.blg <- remlf90(fixed  = phe_X ~ gg,
                    data   = globulus)
 ```
 
-``` r
-summary(res.blg)
-```
+Example of result
+-----------------
 
     ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
     ##    Data: globulus 
@@ -1231,7 +1256,7 @@ dat.loo[rm.idx, 'phenotype'] <- NA
 Exercise | Cross validation
 ---------------------------
 
-1.  Extend the last table to include the predicted value when the phenotype is measured
+1.  Extend the last table to include the predicted values with the full dataset
 
 2.  Remove 1/10th of the phenotypes randomly, and predict their expected phenotype
     -   Have the parameter estimations changed too much?
@@ -1242,18 +1267,11 @@ Cross-validation \#1 | Include prediction with full data
 --------------------------------------------------------
 
 ``` r
-pred.BV.mat <- with(ranef(res.comp), cbind(`genetic_direct`,
-                                           `genetic_competition`))
+pred.BV.mat <- with(ranef(res.comp), 
+                    cbind(`genetic_direct`, `genetic_competition`))
 
-pred.genetic.loo <-
-  Zd[rm.idx, ] %*% with(ranef(res.comp),
-                        cbind(`genetic_direct`,
-                              `genetic_competition`))
 valid.pred$Pred.full <- c(Zd[rm.idx, ] %*% pred.BV.mat,
                           fitted(res.comp)[rm.idx])
-
-knitr::kable(round(valid.pred[,c(1,3,2)],
-                   2))
 ```
 
 |                |   True|  Pred.full|  Pred.loo|
@@ -1266,8 +1284,7 @@ Cross-validation \#2 | Perform cross-validation on 1/10th of the observations
 -----------------------------------------------------------------------------
 
 ``` r
-rm.idx <- sample(nrow(dat),
-                 nrow(dat)/10)
+rm.idx <- sample(nrow(dat), nrow(dat)/10)
 dat.cv <- dat
 dat.cv[rm.idx, 'phenotype'] <- NA
 ## Re-fit the model and build table

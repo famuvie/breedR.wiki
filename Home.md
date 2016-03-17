@@ -8,6 +8,8 @@ Questions? see the [FAQ](wiki/FAQ)
 
 [Installation problems](Installation-problems)?
 
+[Multitrait interface](doc/Multitrait-interface.pdf)
+
 ### Getting started
 
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses

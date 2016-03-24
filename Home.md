@@ -8,8 +8,6 @@ Questions? see the [FAQ](wiki/FAQ)
 
 [Installation problems](Installation-problems)?
 
-[Multitrait interface](doc/Multitrait-interface.pdf)
-
 ### Getting started
 
 The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses
@@ -32,6 +30,12 @@ The [Getting started](wiki/Getting-started) page provides simple guide to start 
 More details:
 * Check the latest additions in the [NEWS](https://github.com/famuvie/breedR/blob/master/NEWS) file
 * Check the [available components and inference methods](wiki/Available-components-and-inference-methods)
+
+
+### Future features
+- Multitrait/multienvironment and random-regression models (see the [UI specifications](doc/UI_spec_multitrait.pdf))
+- Bayesian inference (Gibbs sampling)
+- Genomic evaluation (GS3)
 
 
 ### Testing-scenarios

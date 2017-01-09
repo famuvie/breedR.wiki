@@ -27,3 +27,5 @@ More detailed tutorials on specific issues.
 - [Missing values](Missing-values) ([pdf](Missing-values.pdf))
 
 - [Computing heritability](Heritability) ([pdf](Heritability.pdf))
+
+- [Heterogeneous variances](Heterogeneous-variances) ([pdf](Heterogeneous-variances.pdf))

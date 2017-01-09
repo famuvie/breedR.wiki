@@ -192,7 +192,14 @@ I think there is currently little reason for using this method, as 2.1 is feasib
 Case 3: Using Bootstrap estimation
 ==================================
 
-Bootstrap estimation is computationally expensive, since it needs to fit the same model many times, and more statistically involved. But is the best option if you can afford it: - available under all circumstances (even with EM-REML) - makes no assumptions about the sampling distribution of the variance components
+Bootstrap estimation is computationally expensive, since it needs to fit the
+same model many times, and more statistically involved. But is the best option
+if you can afford it:
+
+- available under all circumstances (even with EM-REML)
+
+- makes no assumptions about the sampling distribution of the variance
+components
 
 Moreover, it is the only option available to compute heritability in genetic `competition` or spatial `splines` models, which require `method = 'em'` and therefore there is no access to the Average-Information matrix.
 

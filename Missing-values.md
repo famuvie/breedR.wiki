@@ -22,13 +22,13 @@ dat$y[1] <- NA
 head(dat)
 ```
 
-    ##            y x
-    ## 1         NA a
-    ## 2 -0.4353729 a
-    ## 3  0.7163737 a
-    ## 4  2.5747497 a
-    ## 5  0.3462407 a
-    ## 6 -0.1408092 a
+    ##             y x
+    ## 1          NA a
+    ## 2  1.84733949 a
+    ## 3  1.88099701 a
+    ## 4  1.79422264 a
+    ## 5 -1.08604910 a
+    ## 6  0.01374712 a
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
@@ -56,18 +56,18 @@ head(dat)
 ```
 
     ##            y    x
-    ## 1  2.6482973 <NA>
-    ## 2  0.4062515    a
-    ## 3  2.5960302 <NA>
-    ## 4  3.6319398    a
-    ## 5 -0.5391884 <NA>
-    ## 6 -0.1504242    a
+    ## 1  1.9990198 <NA>
+    ## 2  1.2190739    a
+    ## 3  0.8364420 <NA>
+    ## 4 -0.7173632    a
+    ## 5  2.5392673 <NA>
+    ## 6 -0.7170512    a
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
 ```
 
-    ## Error in progsf90(mf, effects, opt = union("sol se", progsf90.options), : 
+    ## Error in progsf90(mf, weights = weights, effects, opt = union("sol se", : 
     ## Missing values in covariates are not allowed
     ## check individuals: 1, 3, 5
 
@@ -82,19 +82,19 @@ dat$x[c(1, 3, 5)] <- NA
 head(dat)
 ```
 
-    ##          y         x
-    ## 1 1.715298        NA
-    ## 2 1.787441 0.8408736
-    ## 3 1.322091        NA
-    ## 4 2.952345 0.4144275
-    ## 5 1.136397        NA
-    ## 6 2.330324 0.1986426
+    ##           y          x
+    ## 1 2.7405874         NA
+    ## 2 0.6417312 0.02827841
+    ## 3 2.5254307         NA
+    ## 4 2.3092262 0.92394814
+    ## 5 2.3454655         NA
+    ## 6 0.7300509 0.28072871
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
 ```
 
-    ## Error in progsf90(mf, effects, opt = union("sol se", progsf90.options), : 
+    ## Error in progsf90(mf, weights = weights, effects, opt = union("sol se", : 
     ## Missing values in covariates are not allowed
     ## check individuals: 1, 3, 5
 
@@ -114,13 +114,13 @@ dat$blk[1] <- NA
 head(dat)
 ```
 
-    ##           y  blk
-    ## 1 -2.801809 <NA>
-    ## 2  2.786537   11
-    ## 3  1.167042    2
-    ## 4  1.656977   10
-    ## 5  1.985405    6
-    ## 6  1.134888    2
+    ##             y  blk
+    ## 1 -0.22575498 <NA>
+    ## 2 -0.01895685   10
+    ## 3 -0.26013422   13
+    ## 4  4.08649188   11
+    ## 5 -0.08502311    9
+    ## 6  3.91294040    7
 
 ``` r
 res <- remlf90(y ~ 1, random = ~ blk, data = dat)
@@ -163,7 +163,7 @@ resid_sample <- replicate(1e3, sample_first_residual())
 var(resid_sample)
 ```
 
-    ## [1] 3.228761
+    ## [1] 3.13637
 
 This can be important when fitting several random effects. See below.
 
@@ -185,13 +185,13 @@ dat <- breedR.sample.phenotype(
 head(dat)
 ```
 
-    ##   self sire dam X.mu       X.x         BV       resid phenotype
-    ## 1    1   NA  NA    1 0.3405111 -1.4363507 -0.34030985  8.904362
-    ## 2    2   NA  NA    1 0.1337893 -3.1749255  0.93665181  8.029305
-    ## 3    3   NA  NA    1 0.9303454  1.4253176  0.60397906 13.889988
-    ## 4    4   NA  NA    1 0.4008013  0.8579932  1.18015975 12.839756
-    ## 5    5   NA  NA    1 0.9928482 -1.8739538  0.07242984 10.184172
-    ## 6    6   NA  NA    1 0.5222004 -0.2950935 -0.48776459 10.261543
+    ##   self sire dam X.mu       X.x        BV      resid phenotype
+    ## 1    1   NA  NA    1 0.7474343 0.5651512  0.4313506  12.49137
+    ## 2    2   NA  NA    1 0.3975442 1.1371401 -1.8354782  10.09675
+    ## 3    3   NA  NA    1 0.1607635 0.3269581 -0.2208411  10.42764
+    ## 4    4   NA  NA    1 0.2672263 1.5618630  0.4989893  12.59530
+    ## 5    5   NA  NA    1 0.1835175 0.4021490  1.3262882  12.09547
+    ## 6    6   NA  NA    1 0.3868315 0.5513032  1.5980219  12.92299
 
 ``` r
 res <- remlf90(phenotype ~ 1 + X.x,
@@ -203,8 +203,8 @@ res <- remlf90(phenotype ~ 1 + X.x,
 str(ranef(res)$genetic)
 ```
 
-    ##  atomic [1:1020] -0.511 -2.163 2.366 1.979 -1.593 ...
-    ##  - attr(*, "se")= num [1:1020] 0.456 0.461 0.461 0.455 0.45 ...
+    ##  atomic [1:1020] 0.956 0.859 -0.192 1.241 0.415 ...
+    ##  - attr(*, "se")= num [1:1020] 0.431 0.428 0.437 0.437 0.434 ...
 
 **Important issue** Having random effects with missing values in **combination** with genetic models, can yield spurious predictions of Breeding Values. This is due to the higher variability of the residual term, for the individuals with missing values in random effects.
 
@@ -225,13 +225,13 @@ dat$Var1[1] <- NA
 head(dat)
 ```
 
-    ##   X.mu       X.x Var1 Var2     spatial      resid phenotype
-    ## 1    1 0.5768513   NA    1 -1.48152719  1.3641072 11.036283
-    ## 2    1 0.1854528   10    4  1.34858276 -0.6183854 11.101103
-    ## 3    1 0.2302230    1    2  0.03217573 -1.1581239  9.334498
-    ## 4    1 0.9626907    9    2 -0.17702476  0.6278469 12.376203
-    ## 5    1 0.2666601    8    4  0.61358657 -1.3412689  9.805638
-    ## 6    1 0.1597500    3    2 -0.06981555 -0.4456910  9.803994
+    ##   X.mu       X.x Var1 Var2     spatial       resid phenotype
+    ## 1    1 0.4035658   NA    3 -0.63418920 -2.20149011  7.971452
+    ## 2    1 0.8883349    3    5 -2.25578557 -1.32942435  8.191460
+    ## 3    1 0.2130366    3    1 -0.04474884  0.04348638 10.424811
+    ## 4    1 0.8753493    2    5 -1.17605607  0.92722074 11.501863
+    ## 5    1 0.9667775    8    5  1.06970713  0.37120038 13.374463
+    ## 6    1 0.8662999    3    4 -0.99737964  0.36953201 11.104752
 
 ``` r
 res <- remlf90(phenotype ~ 1 + X.x,

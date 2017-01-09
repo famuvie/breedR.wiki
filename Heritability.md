@@ -20,9 +20,11 @@ Not all are possible under all circumstances. Moreover, each one bears different
 Case 1: Explicit `genetic` component with `method = 'ai'`
 =========================================================
 
-This is the easiest case. `breedR` computes and returns the heritability automatically as \[
-h^2 = \frac{\sigma_a^2}{\sigma_P^2},
-\] where \(\sigma_a^2\) is the additive-genetic variance and \(\sigma_P^2\) is the phenotypic variance, computed as the sum of all the variance components in the model.
+This is the easiest case. `breedR` computes and returns the heritability automatically as
+$$
+h^2 = \\frac{\\sigma\_a^2}{\\sigma\_P^2},
+$$
+ where *σ*<sub>*a*</sub><sup>2</sup> is the additive-genetic variance and *σ*<sub>*P*</sub><sup>2</sup> is the phenotypic variance, computed as the sum of all the variance components in the model.
 
 ``` r
 res.animal <- remlf90(fixed  = phe_X ~ 1,
@@ -87,9 +89,9 @@ The methodology is the same as in Case 1 (i.e. simulation from the asymptotic jo
 
 In this example, I will simulate a half-sib family genetic structure, and use the following formula for the heritability, which excludes the variance of the random blocks from the denominator:
 
-\[
-  h^2 = \frac{4\sigma_f^2}{\sigma_f^2 + \sigma^2}
-\]
+$$
+  h^2 = \\frac{4\\sigma\_f^2}{\\sigma\_f^2 + \\sigma^2}
+$$
 
 ``` r
 globulus <- transform(globulus,

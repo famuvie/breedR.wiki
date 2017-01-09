@@ -130,19 +130,19 @@ res <- remlf90(y ~ 1,
 PGCA <- c(ranef(res)$male, ranef(res)$female)
 
 ## Check fit
-qplot(dat$eta, fitted(res)) + geom_abline(int=0, sl=1)
+qplot(dat$eta, fitted(res)) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-1.png)
 
 ``` r
-qplot(GCA, PGCA) + geom_abline(int=0, sl=1)
+qplot(GCA, PGCA) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-2.png)
 
 ``` r
-qplot(SCA, ranef(res)$SCA) + geom_abline(int=0, sl=1)
+qplot(SCA, ranef(res)$SCA) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-parents-effects-3.png)
@@ -192,7 +192,7 @@ res.add <- remlf90(y ~ 1,
 
 ``` r
 # Check fit
-qplot(dat$eta, fitted(res.add)) + geom_abline(int=0, sl=1)
+qplot(dat$eta, fitted(res.add)) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-1.png)
@@ -200,14 +200,14 @@ qplot(dat$eta, fitted(res.add)) + geom_abline(int=0, sl=1)
 ``` r
 # Predicted GCAs for the parents
 PGCA.add <- ranef(res.add)$genetic[do.call('c', parents.codes)]
-qplot(GCA, PGCA.add) + geom_abline(int=0, sl=1)
+qplot(GCA, PGCA.add) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-2.png)
 
 ``` r
 # Predicted SCAs for the families
-qplot(SCA, ranef(res.add)$SCA) + geom_abline(int=0, sl=1)
+qplot(SCA, ranef(res.add)$SCA) + geom_abline(intercept=0, slope=1)
 ```
 
 ![](General-and-Specific-Combining-Abilities_files/figure-markdown_github/factorial-pedigree-3.png)

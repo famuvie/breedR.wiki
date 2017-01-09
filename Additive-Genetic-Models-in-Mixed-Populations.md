@@ -117,7 +117,7 @@ Method 1: Hybrids as an independent population
 
 This is the easiest way to go. It works as a first approximation, but has several shortcommings.
 
-It needs to estimate one *virtual* variance for the hybrid population which is not linked to any genetic variance in the *real world*. Moreover, we don't use the hybrid observations to learn about the two varainces that really matter: \(\sigma 2_E\) and \(\sigma 2_J\)
+It needs to estimate one *virtual* variance for the hybrid population which is not linked to any genetic variance in the *real world*. Moreover, we don't use the hybrid observations to learn about the two varainces that really matter: *σ*2<sub>*E*</sub> and *σ*2<sub>*J*</sub>
 
 The advantage is that it predicts the Breeding Values of the hybrid offspring. However, the accuracy may be limited by the violation of the *single population* hypothesis of the model.
 
@@ -184,7 +184,7 @@ PBV <- as.matrix(cbind(Z_EE, Z_JJ, Z_EJ)) %*%
 
 ggplot(cbind(dat, PBV), aes(bv, PBV)) +
   geom_point() +
-  geom_abline(int = 0, sl = 1, col = 'darkgray')
+  geom_abline(intercept = 0, slope = 1, col = 'darkgray')
 ```
 
 ![](Additive-Genetic-Models-in-Mixed-Populations_files/figure-markdown_github/fit1-predicted-breeding-values-1.png)
@@ -263,7 +263,7 @@ PBV <- as.matrix(cbind(Z_EE, Z_JJ, Z_dad, Z_mum, Z_sca)) %*%
 
 ggplot(cbind(dat, PBV), aes(bv, PBV)) +
   geom_point() +
-  geom_abline(int = 0, sl = 1, col = 'darkgray')
+  geom_abline(intercept = 0, slope = 1, col = 'darkgray')
 ```
 
 ![](Additive-Genetic-Models-in-Mixed-Populations_files/figure-markdown_github/fit2-predicted-breeding-values-1.png)
@@ -273,7 +273,7 @@ This approach does not work very well. Much of the variation has not been adequa
 Method 3: grid search
 ---------------------
 
-The difficulty of the problem resides that we cannot estimate two variance parameters at the same time. If we split the matrix \(A\) in blocks corresponding to each subpopulation, we can write the covariance matrix for the mixture as
+The difficulty of the problem resides that we cannot estimate two variance parameters at the same time. If we split the matrix *A* in blocks corresponding to each subpopulation, we can write the covariance matrix for the mixture as
 \begin{equation}
   \begin{split}
     \Sigma & =
@@ -294,11 +294,11 @@ The difficulty of the problem resides that we cannot estimate two variance param
     \end{bmatrix},
   \end{split}
 \end{equation}
-where \(\lambda = \frac{\sigma^2_J}{\sigma^2_E}\).
+where $\\lambda = \\frac{\\sigma^2\_J}{\\sigma^2\_E}$.
 
 However, if we are not interested in evaluating the parents, we can disregard the first two block rows and columns from the matrix.
 
-Now, fit the model for several values of \(\lambda\) and maximize the likelihood.
+Now, fit the model for several values of *λ* and maximize the likelihood.
 
 ``` r
 ## Setup parallel computing
@@ -447,7 +447,7 @@ PBV <- as.matrix(Z[dat$sp != 'EJ', idx]) %*%
 
 ggplot(cbind(dat[dat$sp != 'EJ', ], PBV), aes(bv, PBV)) +
   geom_point() +
-  geom_abline(int = 0, sl = 1, col = 'darkgray')
+  geom_abline(intercept = 0, slope = 1, col = 'darkgray')
 ```
 
 ![](Additive-Genetic-Models-in-Mixed-Populations_files/figure-markdown_github/fit3-predicted-breeding-values-1.png)

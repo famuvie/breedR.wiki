@@ -71,7 +71,7 @@ Roadmap | Future developments
 
 -   Multi-trait support
 
--   Genotype\(\times\)Environment interaction
+-   Genotype×Environment interaction
 
 -   Support for longitudinal data
 
@@ -133,13 +133,13 @@ A simple Provenance Test
 
 Specify the *genetic group* `gg` as an **unstructured random effect** using the standard `formula`s in `R`
 
-\[
-\begin{aligned}
-\mathrm{phe}_X  =    & \mu + Z \mathrm{gg} + \varepsilon \\
-\mathrm{gg}  \sim & N(0, \sigma_{\mathrm{gg}}^2) \\
-\varepsilon \sim & N(0, \sigma_\varepsilon^2)
-\end{aligned}
-\]
+$$
+\\begin{aligned}
+\\mathrm{phe}\_X  =    & \\mu + Z \\mathrm{gg} + \\varepsilon \\\\
+\\mathrm{gg}  \\sim & N(0, \\sigma\_{\\mathrm{gg}}^2) \\\\
+\\varepsilon \\sim & N(0, \\sigma\_\\varepsilon^2)
+\\end{aligned}
+$$
 
 ``` r
 res <- remlf90(fixed  = phe_X ~ 1,
@@ -232,8 +232,8 @@ Further *extractor* functions
 qplot(
       fitted(res),
       globulus$phe_X) +
-  geom_abline(int = 0,
-              sl = 1,
+  geom_abline(intercept = 0,
+              slope = 1,
               col = 'darkgrey')
 ```
 
@@ -452,9 +452,9 @@ What is an additive genetic effect
 > -   Represents the **additive component** of the genetic value
 
 > -   More general:
->     -   family effect is a particular case
->     -   accounts for more than one generation
->     -   mixed relationships
+> -   family effect is a particular case
+> -   accounts for more than one generation
+> -   mixed relationships
 
 > -   More flexible: allows to select individuals within families
 
@@ -495,7 +495,8 @@ Animal model: results
 
 -   The (additive) `genetic` effect explains **part** of the formerly residual variance
 
--   The **heritability** is computed automatically as \[h^2 = \frac{\sigma_a^2}{\sigma_a^2 + \sigma_{gg}^2+ \sigma^2}\]
+-   The **heritability** is computed automatically as
+    $$h^2 = \\frac{\\sigma\_a^2}{\\sigma\_a^2 + \\sigma\_{gg}^2+ \\sigma^2}$$
 
 ``` r
 summary(res.animal)
@@ -537,7 +538,7 @@ PBV <- model.matrix(res.animal)$genetic %*% PBV.full
 # Note: fitted = mu + PBV
 qplot(fitted(res.animal), phe_X,
       data = globulus) +
-  geom_abline(int = 0,
+  geom_abline(intercept = 0,
               slope = 1,
               col = 'gray')
 ```
@@ -609,11 +610,12 @@ variogram(res.animal)
 Interpreting the variograms
 ---------------------------
 
--   Isotropic variogram: \[
-    \gamma(h) = \frac12 V[Z(\mathbf{u}) - Z(\mathbf{v})], \quad \text{dist}(\mathbf{u}, \mathbf{v}) = h
-    \]
+-   Isotropic variogram:
+    $$
+    \\gamma(h) = \\frac12 V\[Z(\\mathbf{u}) - Z(\\mathbf{v})\], \\quad \\text{dist}(\\mathbf{u}, \\mathbf{v}) = h
+    $$
 
-The **empirical** isotropic variogram is built by aggregating **all the pairs** of points separated by \(h\), **no matter the direction**.
+The **empirical** isotropic variogram is built by aggregating **all the pairs** of points separated by *h*, **no matter the direction**.
 
 ![](Overview_files/figure-markdown_github/variogram-isotropic-1.png)
 
@@ -622,11 +624,12 @@ The **empirical** isotropic variogram is built by aggregating **all the pairs** 
 Interpreting the variograms
 ---------------------------
 
--   Row/Column variogram: \[
-    \gamma(x, y) = \frac12 V[Z(\mathbf{u}) - Z(\mathbf{v})], \quad \text{dist}(\mathbf{u}, \mathbf{v}) = (x, y)
-    \]
+-   Row/Column variogram:
+    $$
+    \\gamma(x, y) = \\frac12 V\[Z(\\mathbf{u}) - Z(\\mathbf{v})\], \\quad \\text{dist}(\\mathbf{u}, \\mathbf{v}) = (x, y)
+    $$
 
-The **empirical** row/col variogram is built by aggregating **all the pairs** of points separated by exactly \(x\) rows and \(y\) columns.
+The **empirical** row/col variogram is built by aggregating **all the pairs** of points separated by exactly *x* rows and *y* columns.
 
 ![](Overview_files/figure-markdown_github/variogram-heat-1.png)
 
@@ -635,11 +638,12 @@ The **empirical** row/col variogram is built by aggregating **all the pairs** of
 Interpreting the variograms
 ---------------------------
 
--   Anisotropic variogram: \[
-    \gamma(\mathbf{x}) = \frac12 V[Z(\mathbf{u}) - Z(\mathbf{v})], \quad \mathbf{u} = \mathbf{v} \pm \mathbf{x}
-    \]
+-   Anisotropic variogram:
+    $$
+    \\gamma(\\mathbf{x}) = \\frac12 V\[Z(\\mathbf{u}) - Z(\\mathbf{v})\], \\quad \\mathbf{u} = \\mathbf{v} \\pm \\mathbf{x}
+    $$
 
-The **empirical** anisotropic variogram is built by aggregating **all the pairs** of points **in the same direction** separated by \(|\mathbf{x}|\).
+The **empirical** anisotropic variogram is built by aggregating **all the pairs** of points **in the same direction** separated by |**x**|.
 
 ![](Overview_files/figure-markdown_github/variogram-anisotropic-1.png)
 
@@ -708,7 +712,7 @@ summary(res.blk)
     ##            value   s.e.
     ## Intercept 14.762 0.6342
 
--   Now the additive-genetic variance and the heritability have increased! (\(3.6\) and \(0.18\) before)
+-   Now the additive-genetic variance and the heritability have increased! (3.6 and 0.18 before)
 
 Variogram of residuals
 ----------------------
@@ -986,11 +990,11 @@ Theoretical model
 
 > -   The `direct` BV affects its **own** phenotype, while the `competition` BV affects its **neghbours'** (as the King moves)
 
-> -   The effect of the neighbouring `competition` BVs is given by their sum **weighted by** \(1/d^\alpha\), where \(\alpha\) is a tuning parameter called `decay`
+> -   The effect of the neighbouring `competition` BVs is given by their sum **weighted by** 1/*d*<sup>*α*</sup>, where *α* is a tuning parameter called `decay`
 
-> -   Each set of BVs is modelled as a zero-mean **random effect** with structure matrix given by the **pedigree** and independent **variances** \(\sigma^2_a\) and \(\sigma^2_c\)
+> -   Each set of BVs is modelled as a zero-mean **random effect** with structure matrix given by the **pedigree** and independent **variances** *σ*<sub>*a*</sub><sup>2</sup> and *σ*<sub>*c*</sub><sup>2</sup>
 
-> -   Both random effects are modelled jointly with **correlation** \(\rho\)
+> -   Both random effects are modelled jointly with **correlation** *ρ*
 
 Permanent Environmental Effect (pec)
 ------------------------------------
@@ -1069,7 +1073,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ## 106.632   0.248 106.854
+    ##  90.892   0.249  91.159
 
 True vs. estimated parameters
 -----------------------------
@@ -1137,7 +1141,7 @@ comp.pred <-
 ggplot(comp.pred,
        aes(True, Predicted)) +
   geom_point() + 
-  geom_abline(int = 0, sl = 1,
+  geom_abline(intercept = 0, slope = 1,
               col = 'darkgray') +
   facet_grid(~ Component)
 ```
@@ -1154,7 +1158,7 @@ plot(res.comp, type = 'resid')
 variogram(res.comp)
 ```
 
-![](Overview_files/figure-markdown_github/competition-exercise-2-1.png) ![](Overview_files/figure-markdown_github/competition-exercise-2-2.png)
+![](Overview_files/figure-markdown_github/competition-exercise-2-1.png)![](Overview_files/figure-markdown_github/competition-exercise-2-2.png)
 
 Generic component
 =================
@@ -1162,15 +1166,15 @@ Generic component
 The Generic model
 -----------------
 
-This additional component allows to introduce a random effect \(\psi\) with **arbitrary** incidence and covariance matrices \(Z\) and \(\Sigma\):
+This additional component allows to introduce a random effect *ψ* with **arbitrary** incidence and covariance matrices *Z* and *Σ*:
 
-\[
-\begin{aligned}
-y  =    & \mu + X \beta + Z \psi + \varepsilon \\
-\psi  \sim & N(0, \sigma_\psi^2 \Sigma_\psi) \\
-\varepsilon \sim & N(0, \sigma_\varepsilon^2)
-\end{aligned}
-\]
+$$
+\\begin{aligned}
+y  =    & \\mu + X \\beta + Z \\psi + \\varepsilon \\\\
+\\psi  \\sim & N(0, \\sigma\_\\psi^2 \\Sigma\_\\psi) \\\\
+\\varepsilon \\sim & N(0, \\sigma\_\\varepsilon^2)
+\\end{aligned}
+$$
 
 Implementation of the generic component
 ---------------------------------------
@@ -1392,7 +1396,7 @@ breedR.getOption()
     ## [1] "/tmp/ssh-auth-sock-facu"
     ## 
     ## $remote.host
-    ## [1] "eldorado"
+    ## [1] "elnuevo"
     ## 
     ## $remote.user
     ## [1] "fmunoz"
@@ -1401,7 +1405,7 @@ breedR.getOption()
     ## [1] 22
     ## 
     ## $remote.bin
-    ## [1] "/home/fmunoz/R/x86_64-unknown-linux-gnu-library/3.0/breedR/bin/linux"
+    ## [1] "/usr/local/lib/R/site-library/breedR/bin/linux"
     ## 
     ## $ssh.options
     ## [1] "-x -o BatchMode=yes -o TCPKeepAlive=yes -e none"

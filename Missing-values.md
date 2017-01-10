@@ -9,7 +9,7 @@ The handling of missing values (i.e. `NA`) depends on *where* they are.
 Missing response
 ----------------
 
-It is perfectly valid to have missing vaules in the dependent variable. There is no need of removing those individuals from the dataset. Furthermore, including them will yield \[predictions\](<https://github.com/famuvie/breedR/wiki/Overview#prediction> for their phenotype, based on the predictive variables.
+It is perfectly valid to have missing vaules in the dependent variable. There is no need of removing those individuals from the dataset. Furthermore, including them will yield [predictions](https://github.com/famuvie/breedR/wiki/Overview#prediction) for their phenotype, based on the predictive variables.
 
 ``` r
 library(breedR)

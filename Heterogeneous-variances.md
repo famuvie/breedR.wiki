@@ -8,7 +8,7 @@ Mathematically, that $\\varepsilon \\sim \\mathcal N (0, \\mathbf I \\sigma^2)$ 
 
 Sometimes this is obviously wrong, and we need models where some observations are observed with more or less residual variability than others
 
-Here are a few common situations where heterogeneous variances is needed:
+Here are a few common situations where heterogeneous variances are needed:
 
 -   The observations are actually derived or calculated from real measurements, such as an average. Thus, the variance depends on the number of averaged measurements (e.g. Daughter Yield Deviation measures).
 
@@ -92,7 +92,7 @@ For the general case, here are some notes to allow for some manual hacking if ne
 
 In general, we need to estimate a residual variance parameter as a function of some other variable *x*. We then write the residual variance as a linear combination of a few base functions:
 $$\\sigma^2(x) = \\sum\_{k=0}^K \\psi\_k(x)\\, r\_k = \\mathbf{\\Psi r},$$
- where the parameters *σ*<sub>*k*</sub> are to be estimated.
+ where the parameters *r*<sub>*k*</sub> are to be estimated.
 
 This covers the case both for group-wise residual variances (such as multi-site, using a categorical variable *x*) or a continuously varying residual variance.
 
@@ -100,4 +100,4 @@ For the first case, the variable *x* is categorical, taking a finite number of v
 
 For the continuous case, the variable *x* is continuous (e.g. age, temperature) and the base functions can be Legendre polynomials, splines, etc. up to some arbitrary order *K*.
 
-We need to manually build the matrix $\\mathbf\\Psi$, and exploit the PROGSF90 options `hetres_pos` and `hetres_pol` (see [documentation](http://nce.ads.uga.edu/wiki/doku.php?id=readme.aireml)).
+We need to manually build the matrix $\\mathbf\\Psi$, and exploit the PROGSF90 options `hetres_pos` and `hetres_pol` available in AI-REML (see [documentation](http://nce.ads.uga.edu/wiki/doku.php?id=readme.aireml)).

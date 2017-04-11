@@ -2,50 +2,82 @@
 
 ### Versioning
 
-I follow the [semantic versioning](http://yihui.name/en/2013/06/r-package-versioning/) rules with adaptations for R-packages from Yi Hui.
+I follow the [semantic
+versioning](http://yihui.name/en/2013/06/r-package-versioning/) rules with
+adaptations for R-packages from Yi Hui.
 
 
 ### Git branching workflow
 
-I really like the following [git-flow](http://nvie.com/posts/a-successful-git-branching-model/) from Vincent Driessen to decide what to commit and where.
-However, I tend to like overly-complicated things.
-Honestly, for breedR, I should not spend more time thinking about how to commit new code than wrinting it.
+I really like the following
+[git-flow](http://nvie.com/posts/a-successful-git-branching-model/) from Vincent
+Driessen to decide what to commit and where. However, I tend to like
+overly-complicated things. Honestly, for breedR, I should not spend more time
+thinking about how to commit new code than wrinting it.
 
-So I finally adopted a simpler [Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) where the latest breedR version lives in `master` and everything else (from hotfixes to large feature developments) takes place in a specific branch with a meaningful name.
-Simple and straightforward.
-If it is good enough for [Github](http://scottchacon.com/2011/08/31/github-flow.html) then it is for breedR as well.
+So I finally adopted a simpler [Feature Branch
+Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow)
+where the latest breedR version lives in `master` and everything else (from
+hotfixes to large feature developments) takes place in a specific branch with a
+meaningful name. Simple and straightforward. If it is good enough for
+[Github](http://scottchacon.com/2011/08/31/github-flow.html) then it is for
+breedR as well.
 
-All right, perhaps some little documentation fixes are committed directly to `master` from time to time, what the hell.
+All right, perhaps some little documentation fixes are committed directly to
+`master` from time to time, what the hell.
 
-The important thing here is to make sure that some _routine operations_ are performed __before merging__ into `master`:
 
-1. If `master` has evolved since `feature-branch` started, then make sure the merge will succeed and everything will work as expected afterwards.
-Either _rebase_ `feature-branch` on `master`, or _merge_ `master` into `feature-branch`. Solve any conflicts.
+#### Before merging into `master`
 
-1. Update the documentation: `devtools::document()`
+Some _routine operations_ are necessary:
 
-1. Add an item to `NEWS`
+1. Make sure the __documentation__ is up to date: `devtools::document()`. Commit
+any changes if necessary (preferably together with the corresponding changes in
+the codebase: `get rebase -i --autosquash`)
 
-1. Bump package patch version in `DESCRIPTION`
+1. Review the [list of open issues](https://github.com/famuvie/breedR/issues),
+and check that the relevant commit messages include `fix #\\d+` codes.
+Alternatively, include the fix codes in the `metadata` commit
 
-1. Run all unit tests: `devtools::test()`
+1. If `master` has evolved since `feature-branch` started, then make sure the
+merge will succeed and everything will work as expected afterwards. Either
+_rebase_ `feature-branch` on `master`, or _merge_ `master` into
+`feature-branch`. Solve any conflicts.
 
-1. Check the package: `devtools::check()`
+1. Commit `metadata` updates:
+
+    - Add an item to `NEWS`
+
+    - Bump package version in `DESCRIPTION` following the _versioning_
+    guidelines
+
+1. Run all __unit tests__: `devtools::test()`
+
+1. If changes are significant, run the __integration tests__ 
+`devtools::test_dir("tests/integration")` and re-run the unit tests again (since
+test data might have changed)
+
+1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki) and
+commit.
+
+1. Check the package: `devtools::check()`. Fix at least all errors and warnings.
 
 1. Push the branch and check that Travis CI builds correctly
-
-1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki)
 
 1. __Merge__ into `master`, without fast-forward (`merge --no-ff`) and __push__
 
 1. Commit and push changes in the `breedR-wiki` repo
 
-1. Update breedR's online repository: `breedR_release()`. This includes building windows binaries, using _win-builder_, waiting for the e-mailed response, manually downloading the built package and releasing the binary manually.
+1. Update breedR's online repository: `breedR_release()`. This includes building
+windows binaries, using _win-builder_, waiting for the e-mailed response,
+manually downloading the built package and releasing the binary manually.
 
 
 ### Releasing a new version
 
-When an important funcionality is added, or a relatively important set of fixes and additions are gathered, we want to create a new _release_ of the package with a short version number like `x.y`.
+When an important funcionality is added, or a relatively important set of fixes
+and additions are gathered, we want to create a new _release_ of the package
+with a short version number like `x.y`.
 
 1. Take the current development version `x.y-z` from `master`
 
@@ -66,22 +98,31 @@ git push --tags
 
 ### Updating a vignette
 
-breedR's vignettes are an important part of its documentation.
-They are tutorials with examples and use cases.
+breedR's vignettes are an important part of its documentation. They are
+tutorials with examples and use cases.
 
-The package's vignettes are synchronized with the [_Getting Started_](https://github.com/famuvie/breedR/wiki/Getting-started) wiki page, and they need to reproduce the behaviour of the latest available version of the package.
+The package's vignettes are synchronized with the [_Getting
+Started_](https://github.com/famuvie/breedR/wiki/Getting-started) wiki page, and
+they need to reproduce the behaviour of the latest available version of the
+package.
 
-A fix or update of an existing vignette usually does not require a specific branch nor a package version update, and it is commited directly into `master`.
+A fix or update of an existing vignette usually does not require a specific
+branch nor a package version update, and it is commited directly into `master`.
 
 1. Modify vignette (src/*.Rmd)
 
 1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki)
 
-	This has the disadvantage of rebuilding all vignettes even if nothing changed for most of them. I should make this function more flexible to
-	allow vignette specification, or automatically detect modified sources, or move to a Makefile approach such as [maker](https://github.com/famuvie/maker-1) or some extension of [rt](https://github.com/rdatsci/rt) which is probably a good idea.
+This has the disadvantage of rebuilding all vignettes even if nothing changed
+for most of them. I should make this function more flexible to allow vignette
+specification, or automatically detect modified sources, or move to a Makefile
+approach such as [maker](https://github.com/famuvie/maker-1) or some extension
+of [rt](https://github.com/rdatsci/rt) which is probably a good idea.
 
 1. Commit and push changes in the `breedR-wiki` repo
 
-1. Update breedR's online repository: `breedR_release()`. This includes building windows binaries, using _win-builder_, waiting for the e-mailed response, manually downloading the built package and releasing the binary manually.
+1. Update breedR's online repository: `breedR_release()`. This includes building
+windows binaries, using _win-builder_, waiting for the e-mailed response,
+manually downloading the built package and releasing the binary manually.
 
 

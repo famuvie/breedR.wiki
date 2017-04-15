@@ -60,17 +60,26 @@ test data might have changed)
 1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki) and
 commit.
 
-1. Check the package: `devtools::check()`. Fix at least all errors and warnings.
+1. Bundle the package without recompiling vignettes to save time:
+`built_path <- devtools::build(vignettes = FALSE)`
+
+1. Check the package locally: `devtools::check_built(built_path)`. Fix at least
+all _errors_ and _warnings_, and try to figure out _notes_.
 
 1. Push the branch and check that Travis CI builds correctly
 
-1. __Merge__ into `master`, without fast-forward (`merge --no-ff`) and __push__
+1. Check package in R-hub windows platforms: `rhck <- rhub::check(bult_path,
+platforms = c("windows-x86_64-devel", "windows-x86_64-oldrel", "windows-x86_64-release"))`
 
-1. Commit and push changes in the `breedR-wiki` repo
+1. Download check results and windows binaries: `download_rhub(rhck)`
+
+1. __Merge__ into `master`, without fast-forward (`merge --no-ff`) and __push__
 
 1. Update breedR's online repository: `breedR_release()`. This includes building
 windows binaries, using _win-builder_, waiting for the e-mailed response,
 manually downloading the built package and releasing the binary manually.
+
+1. Commit and push vignette changes in the `breedR-wiki` repo
 
 
 ### Releasing a new version
@@ -126,3 +135,13 @@ windows binaries, using _win-builder_, waiting for the e-mailed response,
 manually downloading the built package and releasing the binary manually.
 
 
+### Documentation
+
+- __vignettes__: tutorials, use cases. How to combine multiple functionalities
+to solve a real-life situation.
+
+- __demos__: show specific functionality. In-depth demonstration of __one__ 
+functionality using toy or real examples.
+
+- __help reference pages/examples__: detailed documentations of function
+arguments and usage. Simple examples of typical use.

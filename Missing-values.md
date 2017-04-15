@@ -22,20 +22,20 @@ dat$y[1] <- NA
 head(dat)
 ```
 
-    ##             y x
-    ## 1          NA a
-    ## 2  1.84733949 a
-    ## 3  1.88099701 a
-    ## 4  1.79422264 a
-    ## 5 -1.08604910 a
-    ## 6  0.01374712 a
+    ##            y x
+    ## 1         NA a
+    ## 2  1.3659562 a
+    ## 3 -0.2007005 a
+    ## 4  2.4907041 a
+    ## 5  1.8651416 a
+    ## 6  0.2046212 a
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
 
 ## The predicted phenotype for y[1] is the estimated effect
 ## of the corresponding level of x
-fitted(res)[1] == fixef(res)$x['a', 'value']
+fitted(res)[1] == fixef(res)$x['a']
 ```
 
     ##    1 
@@ -44,7 +44,7 @@ fitted(res)[1] == fixef(res)$x['a', 'value']
 Missing value for a fixed effect
 --------------------------------
 
-This is not allowed, as it would yield an underdetermined system of equations. `breedR` issues a warning if missing values are detected.
+This is not allowed, as it would yield an underdetermined system of equations. `breedR` issues an error if missing values are detected.
 
 ``` r
 N <- 1e3
@@ -56,12 +56,12 @@ head(dat)
 ```
 
     ##            y    x
-    ## 1  1.9990198 <NA>
-    ## 2  1.2190739    a
-    ## 3  0.8364420 <NA>
-    ## 4 -0.7173632    a
-    ## 5  2.5392673 <NA>
-    ## 6 -0.7170512    a
+    ## 1  0.6819719 <NA>
+    ## 2  0.9295647    a
+    ## 3  0.2022623 <NA>
+    ## 4  0.6408156    a
+    ## 5  0.9416540 <NA>
+    ## 6 -0.2733551    a
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
@@ -82,13 +82,13 @@ dat$x[c(1, 3, 5)] <- NA
 head(dat)
 ```
 
-    ##           y          x
-    ## 1 2.7405874         NA
-    ## 2 0.6417312 0.02827841
-    ## 3 2.5254307         NA
-    ## 4 2.3092262 0.92394814
-    ## 5 2.3454655         NA
-    ## 6 0.7300509 0.28072871
+    ##            y         x
+    ## 1  2.9595615        NA
+    ## 2  0.7905105 0.6627091
+    ## 3  4.1045963        NA
+    ## 4  3.4347916 0.9649933
+    ## 5 -1.0284857        NA
+    ## 6  2.2688294 0.5862379
 
 ``` r
 res <- remlf90(y ~ x, data = dat)
@@ -114,13 +114,13 @@ dat$blk[1] <- NA
 head(dat)
 ```
 
-    ##             y  blk
-    ## 1 -0.22575498 <NA>
-    ## 2 -0.01895685   10
-    ## 3 -0.26013422   13
-    ## 4  4.08649188   11
-    ## 5 -0.08502311    9
-    ## 6  3.91294040    7
+    ##            y  blk
+    ## 1 -0.8654396 <NA>
+    ## 2 -2.0564114    6
+    ## 3  0.5952339   13
+    ## 4 -0.2811092    3
+    ## 5 -1.7871147   15
+    ## 6 -0.9411009    1
 
 ``` r
 res <- remlf90(y ~ 1, random = ~ blk, data = dat)
@@ -133,7 +133,7 @@ sum(model.matrix(res)$blk[1,])
 As a consequence, the predicted phenotype will be based on the remaining available effects. In this case, the global mean.
 
 ``` r
-fitted(res)[1] == fixef(res)$Intercept[1, 'value']
+fitted(res)[1] == fixef(res)$Intercept[1]
 ```
 
     ##    1 
@@ -150,7 +150,7 @@ res <- remlf90(y ~ 1,
                data = dat)
 
 c(sum(model.matrix(res)$spatial[1,]) == 0,
-fitted(res)[1] == fixef(res)$Intercept[1, 'value'])
+fitted(res)[1] == fixef(res)$Intercept[1])
 ```
 
     ##         1 
@@ -159,11 +159,11 @@ fitted(res)[1] == fixef(res)$Intercept[1, 'value'])
 However, the empirical residuals of the individuals with missing values of the random effects will have an increased variance. We can show that by replicating the previous experiment and computing the variance of the residual for the first observation.
 
 ``` r
-resid_sample <- replicate(1e3, sample_first_residual())
+resid_sample <- replicate(1e2, sample_first_residual())
 var(resid_sample)
 ```
 
-    ## [1] 3.13637
+    ## [1] 2.880874
 
 This can be important when fitting several random effects. See below.
 
@@ -185,13 +185,13 @@ dat <- breedR.sample.phenotype(
 head(dat)
 ```
 
-    ##   self sire dam X.mu       X.x        BV      resid phenotype
-    ## 1    1   NA  NA    1 0.7474343 0.5651512  0.4313506  12.49137
-    ## 2    2   NA  NA    1 0.3975442 1.1371401 -1.8354782  10.09675
-    ## 3    3   NA  NA    1 0.1607635 0.3269581 -0.2208411  10.42764
-    ## 4    4   NA  NA    1 0.2672263 1.5618630  0.4989893  12.59530
-    ## 5    5   NA  NA    1 0.1835175 0.4021490  1.3262882  12.09547
-    ## 6    6   NA  NA    1 0.3868315 0.5513032  1.5980219  12.92299
+    ##   self sire dam X.mu         X.x          BV      resid phenotype
+    ## 1    1   NA  NA    1 0.805577340 -1.27761138 -1.0653130  9.268230
+    ## 2    2   NA  NA    1 0.196255313 -1.39289150 -0.5567525  8.442867
+    ## 3    3   NA  NA    1 0.042430018  0.32934806 -1.6235362  8.790672
+    ## 4    4   NA  NA    1 0.717280720  2.75253296 -0.7898687 13.397226
+    ## 5    5   NA  NA    1 0.205027404  0.03371948 -1.2342589  9.209515
+    ## 6    6   NA  NA    1 0.003756753 -1.83745138  1.0876953  9.257757
 
 ``` r
 res <- remlf90(phenotype ~ 1 + X.x,
@@ -203,8 +203,9 @@ res <- remlf90(phenotype ~ 1 + X.x,
 str(ranef(res)$genetic)
 ```
 
-    ##  atomic [1:1020] 0.956 0.859 -0.192 1.241 0.415 ...
-    ##  - attr(*, "se")= num [1:1020] 0.431 0.428 0.437 0.437 0.434 ...
+    ##  atomic [1:1020] -1.3739 -0.9841 -0.0708 2.4706 0.2474 ...
+    ##  - attr(*, "se")= Named num [1:1020] 0.48 0.471 0.49 0.476 0.486 ...
+    ##   ..- attr(*, "names")= chr [1:1020] "3" "4" "5" "6" ...
 
 **Important issue** Having random effects with missing values in **combination** with genetic models, can yield spurious predictions of Breeding Values. This is due to the higher variability of the residual term, for the individuals with missing values in random effects.
 
@@ -225,13 +226,13 @@ dat$Var1[1] <- NA
 head(dat)
 ```
 
-    ##   X.mu       X.x Var1 Var2     spatial       resid phenotype
-    ## 1    1 0.4035658   NA    3 -0.63418920 -2.20149011  7.971452
-    ## 2    1 0.8883349    3    5 -2.25578557 -1.32942435  8.191460
-    ## 3    1 0.2130366    3    1 -0.04474884  0.04348638 10.424811
-    ## 4    1 0.8753493    2    5 -1.17605607  0.92722074 11.501863
-    ## 5    1 0.9667775    8    5  1.06970713  0.37120038 13.374463
-    ## 6    1 0.8662999    3    4 -0.99737964  0.36953201 11.104752
+    ##   X.mu       X.x Var1 Var2      spatial      resid phenotype
+    ## 1    1 0.6338147   NA    2 -1.686467037 -1.8377523  7.743410
+    ## 2    1 0.8827253    6    1 -0.361659987 -0.9051862 10.498604
+    ## 3    1 0.3238274    3    4 -0.739135255 -0.5556912  9.352828
+    ## 4    1 0.7892305    5    5 -1.410719369  0.2267213 10.394463
+    ## 5    1 0.2519412    3    3 -0.921131108  0.7668383 10.349590
+    ## 6    1 0.8336139    2    2 -0.007591199 -0.1675591 11.492078
 
 ``` r
 res <- remlf90(phenotype ~ 1 + X.x,

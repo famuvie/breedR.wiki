@@ -7,6 +7,7 @@
 -   [Competition](#competition)
 -   [Generic component](#generic-component)
 -   [Prediction](#prediction)
+-   [Multiple traits](#multiple-traits)
 -   [Some more features](#some-more-features)
 
 Intro
@@ -147,9 +148,8 @@ res <- remlf90(fixed  = phe_X ~ 1,
                data   = globulus)
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 Initial variances specification
 -------------------------------
@@ -172,7 +172,7 @@ Exploring the results
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
@@ -202,7 +202,7 @@ fixef(res)
 
     ## $Intercept
     ##      value      s.e.
-    ## 1 14.79913 0.4910935
+    ## 1 14.79913 0.4910931
 
 ``` r
 ranef(res)
@@ -210,20 +210,20 @@ ranef(res)
 
     ## $gg
     ##         value      s.e.
-    ## 1  -1.1113032 0.6582248
-    ## 2  -0.5850024 0.8241564
-    ## 3   1.2381745 0.6017960
-    ## 4  -2.5360696 0.7047334
-    ## 5   1.0223495 0.6298412
-    ## 6  -2.7605972 1.0884708
-    ## 7  -0.5691185 0.9776415
-    ## 8   0.8700427 0.5933967
-    ## 9   1.5572487 0.6381501
-    ## 10 -1.4262293 0.9961142
-    ## 11  1.7715259 0.6527005
-    ## 12  1.8079965 0.8241564
-    ## 13  1.0604399 0.9776415
-    ## 14 -0.3394576 0.5380187
+    ## 1  -1.1113031 0.6582245
+    ## 2  -0.5850024 0.8241561
+    ## 3   1.2381743 0.6017957
+    ## 4  -2.5360692 0.7047331
+    ## 5   1.0223492 0.6298409
+    ## 6  -2.7605955 1.0884704
+    ## 7  -0.5691183 0.9776411
+    ## 8   0.8700425 0.5933964
+    ## 9   1.5572484 0.6381498
+    ## 10 -1.4262287 0.9961138
+    ## 11  1.7715256 0.6527002
+    ## 12  1.8079958 0.8241561
+    ## 13  1.0604393 0.9776411
+    ## 14 -0.3394577 0.5380184
 
 Further *extractor* functions
 -----------------------------
@@ -355,7 +355,7 @@ Hierarchical and Factorial models \#2 | Hierarchical model
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5864 5874  -2930
@@ -376,7 +376,7 @@ summary(res)
 summary(res.h)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + factor(mum) + gg 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
@@ -405,7 +405,7 @@ Hierarchical and Factorial models \#3 | Factorial model
 summary(res.f)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg + bl + gg_bl 
     ##    Data: globulus.f 
     ##   AIC  BIC logLik
     ##  5752 5772  -2872
@@ -502,7 +502,7 @@ Animal model: results
 summary(res.animal)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg + pedigree 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
@@ -690,7 +690,7 @@ Animal-spatial model: results
 summary(res.blk)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg + pedigree + spatial 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5734 5753  -2863
@@ -854,7 +854,7 @@ res.spl99  <- remlf90(fixed  = phe_X ~ 1, random = ~ gg,
 summary(res.spl)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
+    ## Formula: phe_X ~ 0 + Intercept + gg + pedigree + spatial 
     ##    Data: globulus 
     ##   AIC     BIC logLik
     ##  5685 unknown  -2838
@@ -865,8 +865,8 @@ summary(res.spl)
     ## Variance components:
     ##          Estimated variances
     ## gg                     2.568
-    ## genetic                4.500
-    ## spatial                4.200
+    ## genetic                4.498
+    ## spatial                4.199
     ## Residual              10.070
     ## 
     ## Fixed effects:
@@ -877,7 +877,7 @@ summary(res.spl)
 summary(res.spl99)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by REMLF90 ver. 1.79 
+    ## Formula: phe_X ~ 0 + Intercept + gg + pedigree + spatial 
     ##    Data: globulus 
     ##   AIC     BIC logLik
     ##  5681 unknown  -2836
@@ -887,7 +887,7 @@ summary(res.spl99)
     ## 
     ## Variance components:
     ##          Estimated variances
-    ## gg                     2.510
+    ## gg                     2.509
     ## genetic                4.651
     ## spatial                3.490
     ## Residual               9.552
@@ -910,15 +910,15 @@ qplot(rho_r, rho_c,
 
 |  rho\_r|  rho\_c|     loglik|
 |-------:|-------:|----------:|
-|    -0.8|    -0.8|  -2925.646|
-|    -0.2|    -0.8|  -2925.646|
-|     0.2|    -0.8|  -2925.646|
+|    -0.8|    -0.8|  -2925.648|
+|    -0.2|    -0.8|  -2925.647|
+|     0.2|    -0.8|  -2925.645|
 |     0.8|    -0.8|  -2925.636|
 |    -0.8|    -0.2|  -2925.647|
 |    -0.2|    -0.2|  -2925.645|
 |     0.2|    -0.2|  -2925.023|
 |     0.8|    -0.2|  -2876.893|
-|    -0.8|     0.2|  -2925.646|
+|    -0.8|     0.2|  -2925.645|
 |    -0.2|     0.2|  -2925.645|
 |     0.2|     0.2|  -2871.691|
 |     0.8|     0.2|  -2849.814|
@@ -944,7 +944,7 @@ res.ar.grid  <- remlf90(fixed  = phe_X ~ gg,
 summary(res.ar.grid)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + gg + pedigree + spatial 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5603 5617  -2798
@@ -1073,7 +1073,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ##  82.313   0.190  82.513
+    ## 101.684   0.208 101.917
 
 True vs. estimated parameters
 -----------------------------
@@ -1192,7 +1192,7 @@ res.blg <- remlf90(fixed  = phe_X ~ gg,
 Example of result
 -----------------
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + gg 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5691 5701  -2844
@@ -1313,6 +1313,215 @@ round(sqrt(mean((fitted(res.comp.cv)[rm.idx] - true.exp.cv)^2)), 2)
 
     ## [1] 1.5
 
+Multiple traits
+===============
+
+**breedR** provides a basic interface for multi-trait models which only requires specifying the different traits in the main formula using `cbind()`.
+
+``` r
+## Filter site and select relevant variables
+dat <- 
+  droplevels(
+    douglas[douglas$site == "s3",
+            names(douglas)[!grepl("H0[^4]|AN|BR|site", names(douglas))]]
+  )
+
+res <- 
+  remlf90(
+    fixed = cbind(H04, C13) ~ orig,
+    genetic = list(
+      model = 'add_animal', 
+      pedigree = dat[, 1:3],
+      id = 'self'),
+    data = dat
+  )
+```
+
+    ## Warning in build_pedigree(1:3, data = ped.df): The pedigree has been
+    ## recoded. Check attr(ped, 'map').
+
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
+
+A full covariance matrix across traits is estimated for each random effect, and all results, including heritabilities, are expressed effect-wise:
+
+    ## Formula: cbind(H04, C13) ~ 0 + orig + pedigree 
+    ##    Data: dat 
+    ##    AIC   BIC logLik
+    ##  30968 31010 -15476
+    ## 
+    ## Parameters of special components:
+    ## 
+    ## 
+    ## Variance components:
+    ##                                       Estimated variances   S.E.
+    ## genetic.direct.H04                                  918.1  438.6
+    ## genetic.direct.H04_genetic.direct.C13              1872.4  824.0
+    ## genetic.direct.C13                                 5827.6 1829.6
+    ## Residual.H04                                       8373.7  461.7
+    ## Residual.H04_Residual.C13                         10922.0  755.3
+    ## Residual.C13                                      18439.0 1484.2
+    ## 
+    ##                  Estimate    S.E.
+    ## Heritability:H04   0.0990 0.04589
+    ## Heritability:C13   0.2391 0.07036
+    ## 
+    ## Fixed effects:
+    ##              value    s.e.
+    ## orig.H04.pA 352.00  6.2389
+    ## orig.H04.pB 370.90 10.7947
+    ## orig.H04.pC 346.93 13.0788
+    ## orig.H04.pF 339.66  6.2268
+    ## orig.H04.pG 313.00 24.0430
+    ## orig.H04.pH 305.39 19.9334
+    ## orig.H04.pI 323.29 20.0946
+    ## orig.H04.pJ 343.87 19.8567
+    ## orig.H04.pK 335.48 19.6409
+    ## orig.C13.pA 460.01 13.6444
+    ## orig.C13.pB 494.58 19.8635
+    ## orig.C13.pC 430.86 25.5477
+    ## orig.C13.pF 429.48 12.5501
+    ## orig.C13.pG 376.42 48.3133
+    ## orig.C13.pH 376.98 43.4266
+    ## orig.C13.pI 404.62 43.6194
+    ## orig.C13.pJ 418.91 43.2856
+    ## orig.C13.pK 441.99 43.0567
+
+Although the results are summarized in tabular form, the covariance matrices can be recovered directly:
+
+``` r
+res$var[["genetic", "Estimated variances"]]
+```
+
+    ##            direct.H04 direct.C13
+    ## direct.H04     918.08     1872.4
+    ## direct.C13    1872.40     5827.6
+
+``` r
+## Use cov2cor() to compute correlations
+cov2cor(res$var[["genetic", "Estimated variances"]])
+```
+
+    ##            direct.H04 direct.C13
+    ## direct.H04  1.0000000  0.8094938
+    ## direct.C13  0.8094938  1.0000000
+
+Estimates of fixed effects and BLUPs of random effects can be recovered with `fixef()` and `ranef()` as usual. The only difference is that they will return a list of matrices rather than vectors, with one column per trait.
+
+The standard errors are given as attributes, and are displayed in tabular form whenever the object is printed.
+
+``` r
+fixef(res)       ## printed in tabular form, but...
+```
+
+    ## $orig
+    ##    value.H04 value.C13  s.e..H04 s.e..C13
+    ## pA  352.0025  460.0097  6.238914 13.64437
+    ## pB  370.8997  494.5846 10.794693 19.86351
+    ## pC  346.9318  430.8644 13.078774 25.54773
+    ## pF  339.6614  429.4795  6.226796 12.55013
+    ## pG  313.0000  376.4231 24.043034 48.31334
+    ## pH  305.3889  376.9779 19.933367 43.42664
+    ## pI  323.2885  404.6216 20.094619 43.61939
+    ## pJ  343.8727  418.9064 19.856683 43.28562
+    ## pK  335.4828  441.9861 19.640911 43.05671
+
+``` r
+unclass(fixef(res))  ## actually a matrix of estimates with attribute "se"
+```
+
+    ## $orig
+    ##         H04      C13
+    ## pA 352.0025 460.0097
+    ## pB 370.8997 494.5846
+    ## pC 346.9318 430.8644
+    ## pF 339.6614 429.4795
+    ## pG 313.0000 376.4231
+    ## pH 305.3889 376.9779
+    ## pI 323.2885 404.6216
+    ## pJ 343.8727 418.9064
+    ## pK 335.4828 441.9861
+    ## attr(,"se")
+    ##          H04      C13
+    ## pA  6.238914 13.64437
+    ## pB 10.794693 19.86351
+    ## pC 13.078774 25.54773
+    ## pF  6.226796 12.55013
+    ## pG 24.043034 48.31334
+    ## pH 19.933367 43.42664
+    ## pI 20.094619 43.61939
+    ## pJ 19.856683 43.28562
+    ## pK 19.640911 43.05671
+
+``` r
+str(ranef(res))
+```
+
+    ## List of 1
+    ##  $ genetic: num [1:1525, 1:2] -6.02 -12.93 -10.16 33.51 6.77 ...
+    ##   ..- attr(*, "dimnames")=List of 2
+    ##   .. ..$ : chr [1:1525] "19" "21" "23" "25" ...
+    ##   .. ..$ : chr [1:2] "H04" "C13"
+    ##   ..- attr(*, "se")= num [1:1525, 1:2] 23 22.8 23.6 23 23.6 ...
+    ##   .. ..- attr(*, "dimnames")=List of 2
+    ##   .. .. ..$ : chr [1:1525] "19" "21" "23" "25" ...
+    ##   .. .. ..$ : chr [1:2] "H04" "C13"
+    ##   ..- attr(*, "names")= chr [1:3050] "1" "2" "3" "4" ...
+    ##  - attr(*, "class")= chr [1:2] "ranef.breedR" "breedR_estimates"
+
+``` r
+head(ranef(res)$genetic)
+```
+
+    ##           H04         C13
+    ## 19  -6.016271   40.093547
+    ## 21 -12.925035 -108.673107
+    ## 23 -10.164449   23.276658
+    ## 25  33.507715   80.855347
+    ## 27   6.768289   -5.018311
+    ## 29  22.201575   32.078520
+
+Recovering the breeding values for each observation in the original dataset follows the same procedure as for one trait: multiply the incidence matrix by the BLUP matrix. The result, however, will be a matrix with one column per trait.
+
+``` r
+head(model.matrix(res)$genetic %*% ranef(res)$genetic)
+```
+
+    ##           H04        C13
+    ## 151  5.923689  -6.612036
+    ## 153  7.760706  22.486000
+    ## 155 -7.414378 -38.978615
+    ## 157  7.894009   3.756494
+    ## 159  3.536361 -10.654445
+    ## 161 12.431919  12.736590
+
+Initial (co)variance specification
+----------------------------------
+
+**breedR** will use the empirical variances and covariances to compute initial covariance matrices. But you can specify your own. This is particularly interesting for setting some initial covariances to 0, which indicates that you don't want that component to be estimated, and thus reducing the dimension of the model.
+
+Typical cases are Multi-Environment Trials (MET, e.g. multiple sites, or years) where you don't really want to estimate the residual covariances, or when you know *a priori* that two traits are little correlated.
+
+Specify the initial covariance values in matrix form.
+
+``` r
+initial_covs <- list(
+  genetic = 1e3*matrix(c(1, .5, .5, 1), nrow = 2),
+  residual = diag(2)   # no residual covariances
+)
+res <- 
+  remlf90(
+    fixed = cbind(H04, C13) ~ orig,
+    genetic = list(
+      model = 'add_animal', 
+      pedigree = dat[, 1:3],
+      id = 'self',
+      var.ini = initial_covs$genetic),
+    data = dat,
+    var.ini = list(residual = initial_covs$residual)
+  )
+```
+
 Some more features
 ==================
 
@@ -1378,7 +1587,7 @@ breedR.getOption()
     ## determine.n.knots
     ## 
     ## $default.initial.variance
-    ## [1] 1
+    ## default_initial_variance
     ## 
     ## $col.seq
     ## [1] "#034E7B" "#FDAE6B"
@@ -1396,7 +1605,7 @@ breedR.getOption()
     ## [1] "/tmp/ssh-auth-sock-facu"
     ## 
     ## $remote.host
-    ## [1] "elnuevo"
+    ## [1] "eldorado"
     ## 
     ## $remote.user
     ## [1] "fmunoz"
@@ -1405,7 +1614,7 @@ breedR.getOption()
     ## [1] 22
     ## 
     ## $remote.bin
-    ## [1] "/usr/local/lib/R/site-library/breedR/bin/linux"
+    ## [1] "/home/fmunoz/R/x86_64-unknown-linux-gnu-library/3.0/breedR/bin/linux"
     ## 
     ## $ssh.options
     ## [1] "-x -o BatchMode=yes -o TCPKeepAlive=yes -e none"

@@ -36,7 +36,7 @@ res.animal <- remlf90(fixed  = phe_X ~ 1,
 summary(res.animal)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + Intercept + gg + pedigree 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5857 5872  -2926
@@ -106,7 +106,7 @@ res.fml <- remlf90(fixed  = phe_X ~ gg,
 summary(res.fml)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: phe_X ~ 0 + gg + bl + fam 
     ##    Data: globulus 
     ##   AIC  BIC logLik
     ##  5677 5692  -2836
@@ -157,10 +157,10 @@ This matrix can be recovered from a `breedR` result (as long as `method = 'ai'` 
 (invAI <- res.fml$reml$invAI)
 ```
 
-    ##                  bl       fam   Residual
-    ## bl        1.1648000  0.002172 -0.0070802
-    ## fam       0.0021720  0.175290 -0.0325110
-    ## Residual -0.0070802 -0.032511  0.4411100
+    ##               bl       fam      resid
+    ## bl     1.1648000  0.002172 -0.0070802
+    ## fam    0.0021720  0.175290 -0.0325110
+    ## resid -0.0070802 -0.032511  0.4411100
 
 Note that the square root of this matrix's diagonal gives the Standard Errors reported in the previous summary for the variance componens.
 
@@ -168,7 +168,7 @@ Note that the square root of this matrix's diagonal gives the Standard Errors re
 sqrt(diag(invAI))
 ```
 
-    ##        bl       fam  Residual 
+    ##        bl       fam     resid 
     ## 1.0792590 0.4186765 0.6641611
 
 You can use the `R` package [`msm`](https://cran.r-project.org/web/packages/msm/index.html) to handle the differentiation details for you.

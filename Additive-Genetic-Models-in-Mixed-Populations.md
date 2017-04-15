@@ -149,15 +149,14 @@ res1 <- remlf90(y ~ sp,
 )
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 summary(res1)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + sp 
     ##    Data: dat 
     ##    AIC   BIC logLik
     ##  10067 10091  -5029
@@ -226,15 +225,14 @@ res2 <- remlf90(y ~ sp,
 )
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 summary(res2)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + sp 
     ##    Data: transform(dat) 
     ##    AIC   BIC logLik
     ##  10137 10172  -5062
@@ -245,7 +243,7 @@ summary(res2)
     ## Variance components:
     ##          Estimated variances    S.E.
     ## E                    1.52350 0.29447
-    ## J                    0.73817 0.19334
+    ## J                    0.73816 0.19334
     ## dad                  0.66033 0.24008
     ## mum                  0.55015 0.20263
     ## sca                  0.01581 0.02514
@@ -358,25 +356,20 @@ lambda <- seq(.3, 1, length.out = 5)
 lik <- sapply(lambda, cond_lik)  # (sequential)
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
     ## 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
     ## 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
     ## 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
     ## 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 # lik <- foreach(x = seq.int(lambda), .combine = c) %dopar% cond_lik(lambda[x])
@@ -412,15 +405,14 @@ res3 <- remlf90(y ~ sp,
                 data = dat[dat$sp != 'EJ', ])
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 summary(res3)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + sp 
     ##    Data: dat[dat$sp != "EJ", ] 
     ##   AIC  BIC logLik
     ##  5066 5076  -2531

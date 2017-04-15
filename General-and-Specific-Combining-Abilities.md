@@ -112,9 +112,8 @@ res <- remlf90(y ~ 1,
                                female = factor(female)))
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 ## Here, the effects 'female' and 'male' are both estimating GCA/2
@@ -151,7 +150,7 @@ qplot(SCA, ranef(res)$SCA) + geom_abline(intercept=0, slope=1)
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + Intercept + male + female + SCA 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
     ##    AIC   BIC logLik
     ##  17152 17177  -8572
@@ -186,9 +185,8 @@ res.add <- remlf90(y ~ 1,
                    dat = dat)
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 ``` r
 # Check fit
@@ -216,7 +214,7 @@ qplot(SCA, ranef(res.add)$SCA) + geom_abline(intercept=0, slope=1)
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + Intercept + male + female + SCA 
     ##    Data: transform(dat, male = factor(male), female = factor(female)) 
     ##    AIC   BIC logLik
     ##  17152 17177  -8572

@@ -47,9 +47,8 @@ res <- remlf90(
 )
 ```
 
-    ## No specification of initial variances.
-    ##      Using default value of 1 for all variance components.
-    ##      See ?breedR.getOption.
+    ## Using default initial variances given by default_initial_variance()
+    ## See ?breedR.getOption.
 
 Note that the estimated residual variance is close to the true value. On the other hand, the residual prediction-error are expected to have non-constant variance.
 
@@ -57,12 +56,10 @@ Note that the estimated residual variance is close to the true value. On the oth
 summary(res)
 ```
 
-    ## Linear Mixed Model with pedigree and spatial effects fit by AI-REMLF90 ver. 1.122 
+    ## Formula: y ~ 0 + Intercept 
     ##    Data: dat 
     ##   AIC  BIC logLik
     ##  4080 4085  -2039
-    ## 
-    ## Parameters of special components:
     ## 
     ## 
     ## Variance components:

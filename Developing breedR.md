@@ -35,6 +35,10 @@ Some _routine operations_ are necessary:
 any changes if necessary (preferably together with the corresponding changes in
 the codebase: `get rebase -i --autosquash`)
 
+1. Run a spell checker in all documentation: `breedR_spellcheck()` and fix
+issues, or add exceptions to the list of ignored terms in the function
+definition.
+
 1. Review the [list of open issues](https://github.com/famuvie/breedR/issues),
 and check that the relevant commit messages include `fix #\\d+` codes.
 Alternatively, include the fix codes in the `metadata` commit
@@ -68,8 +72,9 @@ all _errors_ and _warnings_, and try to figure out _notes_.
 
 1. Push the branch and check that Travis CI builds correctly
 
-1. Check package in R-hub windows platforms: `rhck <- rhub::check(bult_path,
-platforms = c("windows-x86_64-devel", "windows-x86_64-oldrel", "windows-x86_64-release"))`
+1. Check package in R-hub windows platforms: `rhck <- rhub::check(bult_path, 
+platform = c("windows-x86_64-devel", "windows-x86_64-oldrel", 
+"windows-x86_64-release"))`
 
 1. Download check results and windows binaries: `download_rhub(rhck)`
 

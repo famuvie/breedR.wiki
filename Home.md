@@ -14,7 +14,7 @@ The [Getting started](wiki/Getting-started) page provides simple guide to start 
 
 
 ### Current Features
-- Single quantitative traits
+- Single and multiple quantitative traits
 - Handle pedigrees (check, recode, sort)
 - Linear Mixed Models
 - Additive genetic effects
@@ -33,7 +33,7 @@ More details:
 
 
 ### Future features
-- Multitrait/multienvironment and random-regression models (see the [UI specifications](doc/UI_spec_multitrait.pdf))
+- Random-regression models (see the [UI specifications](doc/UI_spec_multitrait.pdf))
 - Bayesian inference (Gibbs sampling)
 - Genomic evaluation (GS3)
 

@@ -3,6 +3,8 @@
 -   [Building pedigrees](#building-pedigrees)
 -   [Using a pedigree in an additive genetic effect](#using-a-pedigree-in-an-additive-genetic-effect)
 -   [Recovering Breeding Values in the original coding](#recovering-breeding-values-in-the-original-coding)
+-   [Recovering Breeding Values for the founders, in the original coding](#recovering-breeding-values-for-the-founders-in-the-original-coding)
+-   [Identifying original codes from internal representation](#identifying-original-codes-from-internal-representation)
 
 What is a *pedigree*
 --------------------
@@ -154,3 +156,56 @@ rownames(PBVs) <- test.dat$self
 | 12  |   0.42|  0.89|
 | 24  |  -0.18|  0.89|
 | 25  |   0.84|  0.89|
+
+Recovering Breeding Values for the founders, in the original coding
+-------------------------------------------------------------------
+
+``` r
+## original codes of non-observed parents
+(founders.orig <- setdiff(
+  sort(unique(as.vector(ped.nightmare[, c("sire", "dam")]))),
+  ped.nightmare[, "self"]
+))
+```
+
+    ##  [1]  2 10 13 20 21 22 26 27 29 30
+
+``` r
+## map from original to internal codes
+map.codes <- attr(get_pedigree(res.raw), "map")
+
+## internal codes of non-observed parents
+founders.int <- map.codes[founders.orig]
+
+## Breeding Values of non-observed parents
+founders.PBVs <- gen.blup[founders.int, ]
+rownames(founders.PBVs) <- founders.orig
+```
+
+|     |  value|  s.e.|
+|-----|------:|-----:|
+| 2   |   0.11|  1.08|
+| 10  |   0.42|  1.08|
+| 13  |  -0.64|  1.08|
+| 20  |   0.11|  1.08|
+| 21  |   0.21|  1.08|
+| 22  |   0.21|  1.08|
+| 26  |   0.42|  1.08|
+| 27  |  -0.09|  1.08|
+| 29  |  -0.09|  1.08|
+| 30  |  -0.64|  1.08|
+
+Identifying original codes from internal representation
+-------------------------------------------------------
+
+If, for whatever reason, you want to reverse-identify specific individuals from the internal codes, you can `match` their codes:
+
+``` r
+## individuals of interest in internal codification
+idx <- c(3, 5, 9)
+
+## original codes
+(match(idx, map.codes))
+```
+
+    ## [1]  9 21 30

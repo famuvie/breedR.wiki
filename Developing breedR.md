@@ -72,7 +72,7 @@ all _errors_ and _warnings_, and try to figure out _notes_.
 
 1. Push the branch and check that Travis CI builds correctly
 
-1. Check package in R-hub windows platforms: `rhck <- rhub::check(bult_path, 
+1. Check package in R-hub windows platforms: `rhck <- rhub::check(built_path, 
 platform = c("windows-x86_64-devel", "windows-x86_64-oldrel", 
 "windows-x86_64-release"))`
 

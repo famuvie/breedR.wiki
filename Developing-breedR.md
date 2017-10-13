@@ -5,10 +5,9 @@
 
 2. Build your __local__ development repository by [cloning](https://help.github.com/articles/cloning-a-repository/) your remote repo.
 
-3. [Configure][https://help.github.com/articles/configuring-a-remote-for-a-fork/] my GutHub's breedR repo as your __upstream__ repository, in order to be able
-to merge the latest changes into your repositories
+3. [Configure](https://help.github.com/articles/configuring-a-remote-for-a-fork/) my GitHub's breedR repo as your __upstream__ repository, in order to be able to merge the latest changes into your repositories
 
-4. Install the PROGSF90 binaries in within your development tree.
+4. Install the PROGSF90 binaries within your development tree.
 `check_progsf90()` will install the right version for your platform in the right
 place, and will do nothing if you have them already installed. (Make sure your
 working directory is breedR's source tree by opening RStudio's project, or

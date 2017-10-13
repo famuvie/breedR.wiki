@@ -1,3 +1,42 @@
+## Set up the development environment
+
+
+1. [Fork](https://help.github.com/articles/working-with-forks/) GitHub's breedR repo. This will be your __remote__ repository.
+
+2. Build your __local__ development repository by [cloning](https://help.github.com/articles/cloning-a-repository/) your remote repo.
+
+3. [Configure][https://help.github.com/articles/configuring-a-remote-for-a-fork/] my GutHub's breedR repo as your __upstream__ repository, in order to be able
+to merge the latest changes into your repositories
+
+4. Install the PROGSF90 binaries in within your development tree.
+`check_progsf90()` will install the right version for your platform in the right
+place, and will do nothing if you have them already installed. (Make sure your
+working directory is breedR's source tree by opening RStudio's project, or
+starting R from there, or using `setwd`).
+
+    ``` r
+    library(devtools)
+    load_all()
+    check_progsf90()
+    ```
+
+    Alternatively, if you already have the binaries (like in a installed version of breedR) you can simply make a soft-link from `inst/bin` in the development tree pointing to `bin` in the installed package:
+
+    ``` r
+    library(devtools)
+    load_all()
+    inst_bins <- file.path(
+        installed.packages()["breedR", "LibPath"],
+        "breedR", "bin"
+    )
+    file.symlink(
+        inst_bins,
+        breedR.getOption("breedR.bin")
+    )
+    ```
+    
+
+
 ## Guidelines and workflows
 
 ### Versioning
@@ -102,10 +141,11 @@ with a short version number like `x.y`.
 1. Commit 
 
 1. Tag and push with something along
-```
-git tag -a vx.y -m "Release breedR vx.y"
-git push --tags
-```
+
+    ```
+    git tag -a vx.y -m "Release breedR vx.y"
+    git push --tags
+    ```
 
 1. Update breedR's online repo like for a regular update.
 

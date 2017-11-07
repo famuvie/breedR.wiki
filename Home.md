@@ -1,4 +1,4 @@
-# breedR: an statistical R-package for genetic evaluation of trees
+# breedR: a statistical R package for genetic evaluation
 
 Check this [presentation](http://www.slideshare.net/FacundoMuoz/slides-29251905) for a brief description of the package goals and modules.
 
@@ -10,7 +10,7 @@ Questions? see the [FAQ](wiki/FAQ)
 
 ### Getting started
 
-The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses
+The [Getting started](wiki/Getting-started) page provides simple guide to start using breedR for your own analyses.
 
 
 ### Current Features
@@ -35,11 +35,11 @@ More details:
 ### Future features
 - Random-regression models (see the [UI specifications](doc/UI_spec_multitrait.pdf))
 - Bayesian inference (Gibbs sampling)
-- Genomic evaluation (GS3)
+- Genomic evaluation ([GS3](https://github.com/alegarra/gs3)): for the moment, see the R package [rgs3](https://github.com/INRA/rgs3)
 
 
-### Testing-scenarios
+### Testing scenarios
 
 We will build up a collection of datasets that are representative of most common scenarios in breeding and forest genetics. We will conduct beta testing using these datasets.
 
-The scenarios, datasets and beta-testers will be organized through the [Testing scenarios](wiki/Testing-scenarios) page
+The scenarios, datasets and beta-testers will be organized through the [Testing scenarios](wiki/Testing-scenarios) page.

@@ -170,9 +170,18 @@ This can be important when fitting several random effects. See below.
 Missing values in genetic effects
 ---------------------------------
 
-For an additive genetic effect, the relationship between individuals is given in the pedigree. It is legitimate not knowing the relatives for some individual. This is what happens with founders, for example.
+For an additive genetic effect, the relationship between individuals is given in
+the pedigree. It is legitimate not knowing the relatives for some individual.
+This is what happens with founders, for example.
 
-Use `NA` for unknown relatives. If both are unknown (e.g. founders), the genetic effect (Breeding Value) will be predicted based on its phenotype, the other effects, and the estimated heritability.
+Use `NA` for unknown relatives. If both are unknown (e.g. founders), the genetic
+effect (Breeding Value) will be predicted based on its phenotype, the other
+effects, and the estimated heritability.
+
+Note, however, that if there are many missing relationships the genetic variance
+(and the heritability) can be underestimated (see this [toy
+example](https://github.com/famuvie/breedR/issues/96)) since they will be
+treated as founders.
 
 ``` r
 dat <- breedR.sample.phenotype(
@@ -207,7 +216,12 @@ str(ranef(res)$genetic)
     ##  - attr(*, "se")= Named num [1:1020] 0.48 0.471 0.49 0.476 0.486 ...
     ##   ..- attr(*, "names")= chr [1:1020] "3" "4" "5" "6" ...
 
-**Important issue** Having random effects with missing values in **combination** with genetic models, can yield spurious predictions of Breeding Values. This is due to the higher variability of the residual term, for the individuals with missing values in random effects.
+**Important issue** Having random effects with missing values in **combination**
+with genetic models, can yield spurious predictions of Breeding Values. This is
+due to the higher variability of the residual term, for the individuals with
+missing values in random effects.
+
+
 
 Missing values in coordinates of spatial effects
 ------------------------------------------------

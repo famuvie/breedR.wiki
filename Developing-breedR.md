@@ -96,7 +96,7 @@ _rebase_ `feature-branch` on `master`, or _merge_ `master` into
 1. Run all __unit tests__: `devtools::test()`
 
 1. If changes are significant, run the __integration tests__ 
-`devtools::test_dir("tests/integration")` and re-run the unit tests again (since
+`testthat::test_dir("tests/integration")` and re-run the unit tests again (since
 test data might have changed)
 
 1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki) and

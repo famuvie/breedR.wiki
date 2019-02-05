@@ -102,8 +102,13 @@ test data might have changed)
 1. Rebuild all vignettes: `breedR.update_guides()` (package and wiki) and
 commit.
 
-1. Bundle the package without recompiling vignettes to save time:
-`built_path <- devtools::build(vignettes = FALSE)`
+1. Bundle the package into a new release dir without recompiling
+vignettes to save time:
+
+    ```
+    reldir <- breedR_newrelease()
+    built_path <- devtools::build(path = reldir, vignettes = FALSE)
+    ```
 
 1. Check the package locally: `devtools::check_built(built_path)`. Fix at least
 all _errors_ and _warnings_, and try to figure out _notes_.

@@ -2,7 +2,7 @@
 
 Check this [presentation](http://www.slideshare.net/FacundoMuoz/slides-29251905) for a brief description of the package goals and modules.
 
-We are currently in an [alpha](https://en.wikipedia.org/wiki/Development_stage#Alpha) stage of development (i.e. including new features), although we also have several features already available for [beta-testing](https://en.wikipedia.org/wiki/Development_stage#Beta).
+__The development on breedR has been halted until further notice. Hopefully, someone takes over the development or new funding is allocated to this project. I will be glad to help the developer to get started.__
 
 Questions? see the [FAQ](wiki/FAQ)
 

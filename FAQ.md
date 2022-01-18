@@ -4,6 +4,8 @@
 
 - [How to install `breedR` manually](#manual-install)
 
+- [How to obtain a AOV table with p-values for the fixed-effects](#aov-fixed)
+
 - [Reported S.E. of variance component are different than those from `lme4`](#lme4SE)
 
 
@@ -38,6 +40,13 @@ install.packages(file.path(dest.dir, 'breedR-master'),
                  
 ```
 
+
+### <a name='aov-fixed'></a> How to obtain a AOV table with p-values for the fixed-effects
+
+It is not clear how to implement such a method in the context of Mixed Models, particularly with random effects at individual levels. 
+The approach used by SAS (for instance) is questionable (see https://stat.ethz.ch/pipermail/r-help/2006-May/094765.html), which is why the authors of `lme4` neither supply p-values.
+
+Instead, I suggest using a resampling technique [such as Bootstrap](https://github.com/famuvie/breedR/wiki/Heritability#case-3-using-bootstrap-estimation), where you can control exactly how to handle the random effects (e.g. simulate from the estimated distribution, fix at group means or specific values, etc.).
 
 
 ### <a name='lme4SE'></a> S.E. of variance component are different than those from `lme4`
